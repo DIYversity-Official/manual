@@ -1,0 +1,25 @@
+---
+import { wiki } from '../links';
+---
+
+<div class="draft" data-pagefind-ignore>
+  <strong>준비 중인 새 매뉴얼입니다.</strong>
+  <a href={wiki.home}>지금 쓰는 매뉴얼 보기</a>
+</div>
+
+<style>
+  .draft {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 0.75rem;
+    padding: 0.5rem 1rem;
+    font-size: var(--sl-text-sm);
+    line-height: 1.5;
+    background: var(--m-soft);
+    border-bottom: 1px solid var(--m-line);
+    color: var(--sl-color-gray-2);
+  }
+  strong { font-weight: 600; }
+  a { color: inherit; }
+</style>

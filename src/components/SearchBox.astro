@@ -1,0 +1,31 @@
+<button type="button" class="find not-content" data-find>
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+  증상이나 화면에 뜬 문구로 찾기
+</button>
+
+<script>
+  document.querySelector('[data-find]')?.addEventListener('click', (event) => {
+    // 검색창은 바깥을 누르면 닫히므로, 이 누름이 '바깥 누름'으로 전해지지 않게 한다.
+    event.stopPropagation();
+    document.querySelector<HTMLButtonElement>('site-search button[data-open-modal]')?.click();
+  });
+</script>
+
+<style>
+  .find {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0 1rem;
+    border: 1px solid var(--sl-color-gray-4);
+    border-radius: 0.75rem;
+    background: transparent;
+    color: var(--sl-color-gray-3);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  .find:hover { border-color: var(--sl-color-white); color: var(--sl-color-white); }
+</style>

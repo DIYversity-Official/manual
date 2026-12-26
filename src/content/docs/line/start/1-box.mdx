@@ -1,0 +1,51 @@
+---
+title: 설치에 필요한 것을 준비합니다
+description: 라인조명 설치 전에 볼 안전 주의, 준비물, 앱 설치
+setupStep: 1
+tableOfContents: false
+searchWords: [구성품, 와이파이, 어플, 아답터, 다운로드]
+---
+import Figure from '../../../../components/Figure.astro';
+import Check from '../../../../components/Check.astro';
+import Trouble from '../../../../components/Trouble.astro';
+import power from '../../../../assets/line/parts-power.png';
+import led from '../../../../assets/line/parts-led.png';
+import { stores, wiki } from '../../../../links';
+
+:::danger
+- 배선은 **어댑터를 콘센트에서 뺀 상태**에서 합니다.
+- 어댑터는 **24V DC**만 씁니다. 다른 전압은 제품과 LED를 망가뜨릴 수 있습니다.
+- 벽이나 천장 안 배선은 **전기 공사 자격이 있는 사람**에게 맡기세요.
+:::
+
+## 준비물을 확인합니다
+
+- 라인조명 제어기
+- LED 라인
+- 24V DC 전원 어댑터
+- 안드로이드폰 또는 아이폰
+- 2.4GHz WiFi 공유기
+
+제어기는 양쪽 끝이 다르게 생겼습니다. 다음 단계에서 이 두 곳에 연결합니다.
+
+<Figure src={power} alt="라인조명 제어기의 전원 쪽. 1번은 DC 잭과 그 옆의 전선 단자, 3번은 작은 구멍 안의 초기화 버튼" caption="전원 쪽: ① 전원 입력, ③ 초기화 버튼" />
+<Figure src={led} alt="라인조명 제어기의 LED 쪽. 2번은 끝에 있는 검은색 커넥터" caption="LED 쪽: ② LED 출력 커넥터" />
+
+## 휴대폰에 앱을 설치합니다
+
+1. 스토어에서 **DIYversity**를 찾아 설치합니다.
+   - <a href={stores.android}>안드로이드: Google Play에서 열기</a>
+   - <a href={stores.ios}>아이폰: App Store에서 열기</a>
+2. 휴대폰을 **집 WiFi**에 연결합니다.
+
+<Check>앱이 설치되었고, 휴대폰이 집 WiFi에 연결되어 있습니다.</Check>
+
+<Trouble title="공유기가 2.4GHz인지 모르겠어요">
+  대부분의 공유기는 2.4GHz와 5GHz를 함께 씁니다. WiFi 이름 끝에 `5G`가 붙은 것은 5GHz이니, 붙지 않은 이름을 쓰면 됩니다.
+</Trouble>
+<Trouble title="공유기가 없는 곳이에요">
+  공유기가 없어도 제어기에 직접 연결해서 조명을 켜고 연출을 바꿀 수 있습니다. 4단계에서 기기 화면이 열리면 **제어 화면 열기**를 누르세요.
+</Trouble>
+<Trouble title="안전 주의를 모두 보고 싶어요">
+  욕실 설치, 청소, 사용 중 주의까지 <a href={wiki.safety}>안전을 위해 주의하기</a>에 있습니다.
+</Trouble>

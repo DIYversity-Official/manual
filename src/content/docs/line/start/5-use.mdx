@@ -1,0 +1,61 @@
+---
+title: 앱에서 조명을 켜 봅니다
+description: 앱 홈에서 켜고 끄기, 밝기 조절, LED 개수 확인, 업데이트
+setupStep: 5
+tableOfContents: false
+searchWords: [펌웨어, 업데이트, 밝기 조절, 자동 감지, 끝부분이 안 켜져요]
+---
+import Figure from '../../../../components/Figure.astro';
+import Check from '../../../../components/Check.astro';
+import Trouble from '../../../../components/Trouble.astro';
+import home from '../../../../assets/app/home.png';
+import count from '../../../../assets/app/led-count.png';
+import firmware from '../../../../assets/app/firmware.png';
+import { wiki } from '../../../../links';
+
+## 켜고 밝기를 바꿉니다
+
+1. 앱 홈에서 새 제어기를 찾습니다. 처음에는 `DIYversity-LINE 5V`처럼 LED 종류가 이름으로 나옵니다.
+2. **스위치**를 눌러 켜고 끕니다.
+3. **막대**를 끌어 밝기를 바꿉니다. 손을 떼면 적용됩니다.
+
+<Figure kind="screen" src={home} alt="앱 홈 화면. 기기 목록의 새 제어기 DIYversity-LINE 5V에 표시가 있고, 그 위에 스위치, 아래에 밝기 막대가 있음" />
+
+<Check>스위치를 누르면 LED 라인이 켜지고 꺼집니다.</Check>
+
+## LED가 끝까지 켜지는지 봅니다
+
+끝까지 모두 켜지면 다음으로 넘어갑니다. 켜지지 않는 부분이 있으면 개수를 다시 셉니다.
+
+1. 앱 홈에서 제어기를 누르고 아래쪽 **설정** 탭을 엽니다.
+2. **LED 개수**의 **자동 감지**를 누르고, 끝날 때까지 기다립니다.
+
+<Figure kind="screen" src={count} alt="설정 탭의 이 제어기 칸. LED 개수 줄 오른쪽에 자동 감지와 직접 입력 버튼이 있음" />
+
+<Check>LED 라인이 처음부터 끝까지 켜집니다.</Check>
+
+## 최신 버전으로 업데이트합니다
+
+1. 같은 **설정** 탭에서 아래로 내려 **펌웨어**를 찾습니다.
+2. **업데이트**를 누릅니다. 새 버전이 있으면 **예**를 누릅니다.
+
+<Figure kind="screen" src={firmware} alt="설정 탭의 펌웨어 줄. 지금 버전에 1번, 업데이트 버튼에 2번 표시가 있음" />
+
+:::caution
+업데이트하는 약 1분 동안 전원을 끄거나 화면을 닫지 마세요.
+:::
+
+<Check>**현재 최신 버전입니다** 또는 **완료**가 나옵니다. 이제 설치가 끝났습니다.</Check>
+
+<Trouble title="색이 바뀌지 않고 흰색만 나와요">
+  **LINE 12V**는 흰색 전용 제품입니다. 밝기와 연출만 바꿀 수 있습니다. LED 종류는 **설정** 탭의 **장비**에 나옵니다.
+</Trouble>
+<Trouble title="업데이트에서 '인터넷에 연결되어 있지 않습니다'가 나와요">
+  휴대폰이 제어기 WiFi에 직접 연결된 상태입니다. 휴대폰을 집 WiFi로 바꾼 뒤 다시 누르세요.
+</Trouble>
+
+## 이제 이렇게 써 보세요
+
+- <a href={wiki.light}>색과 연출 바꾸기</a>
+- <a href={wiki.group}>여러 조명을 함께 움직이기</a>
+- <a href={wiki.sequence}>정한 시각이나 스위치로 켜기</a>

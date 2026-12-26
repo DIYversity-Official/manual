@@ -1,0 +1,8 @@
+---
+interface Props { title: string }
+---
+
+<details class="trouble">
+  <summary>{Astro.props.title}</summary>
+  <div class="body"><slot /></div>
+</details>

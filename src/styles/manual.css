@@ -1,0 +1,94 @@
+:root {
+  --sl-font: 'Pretendard Variable', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic';
+  --sl-line-height: 1.7;
+  --sl-text-h2: 1.375rem;
+  --sl-text-h3: 1.125rem;
+  --sl-content-width: 42rem;
+  --sl-color-accent-low: #3a2d00;
+  --sl-color-accent: #ffc81f;
+  --sl-color-accent-high: #ffd966;
+  --m-gold-text: #ffc81f;
+  --m-soft: #1d2026;
+  --m-line: #343943;
+  --m-check-bg: #14291d;
+  --m-check-text: #6fd694;
+}
+:root[data-theme='light'] {
+  --sl-color-accent-low: #fff0bd;
+  --sl-color-accent: #7a5600;
+  --sl-color-accent-high: #6b4b00;
+  --m-gold-text: #b07c00;
+  --m-soft: #f5f6f8;
+  --m-line: #dfe2e7;
+  --m-check-bg: #e9f6ee;
+  --m-check-text: #14693a;
+}
+
+body { word-break: keep-all; overflow-wrap: anywhere; }
+
+.sl-markdown-content :is(h2, h3) { font-weight: 700; letter-spacing: -0.015em; line-height: 1.4; }
+.sl-markdown-content h2:not(:where(.not-content *)) { margin-top: 2.75rem; }
+.sl-markdown-content li:not(:where(.not-content *)) + li { margin-top: 0.5rem; }
+
+/* 휴대폰에서 누르기 쉬운 크기 */
+.sl-markdown-content .tab > [role='tab'] { min-height: 2.75rem; }
+site-search > button, starlight-menu-button button { min-width: 2.75rem; min-height: 2.75rem; }
+
+/* 막힐 때만 펴 보는 칸 */
+.sl-markdown-content details.trouble:not(:where(.not-content *)) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--m-line);
+}
+.sl-markdown-content details.trouble + details.trouble { margin-top: 0; }
+.sl-markdown-content details.trouble:last-of-type { border-bottom: 1px solid var(--m-line); }
+.sl-markdown-content details.trouble > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: 0.5rem 0.25rem;
+  font-weight: 600;
+  color: var(--sl-color-white);
+  cursor: pointer;
+  list-style: none;
+}
+.sl-markdown-content details.trouble > summary::-webkit-details-marker { display: none; }
+.sl-markdown-content details.trouble > summary::before { content: none; }
+.sl-markdown-content details.trouble > summary::after {
+  content: '';
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-inline-end: 0.35rem;
+  border: solid var(--sl-color-gray-3);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) translate(-2px, -2px);
+}
+.sl-markdown-content details.trouble[open] > summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
+.sl-markdown-content details.trouble > .body { padding: 0 0.25rem 1rem; }
+
+/* 첫 화면 */
+.home { display: grid; gap: 1rem; max-width: 52rem; }
+.home .products { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); }
+
+/* 알림 상자: 위험은 빨강, 주의는 주황 */
+:root { --sl-hue-red: 4; --sl-hue-orange: 38; }
+:root[data-theme='light'] {
+  --sl-color-red-low: #fdeceb;
+  --sl-color-red: #d8342a;
+  --sl-color-red-high: #9c1c14;
+  --sl-color-orange-low: #fff4dc;
+  --sl-color-orange: #e08a00;
+  --sl-color-orange-high: #7a4a00;
+}
+
+/* 옆 목차에서 지금 보는 쪽 */
+.sidebar-content a[aria-current='page'] { background: #ffc81f; color: #14171c; }
+
+.sl-markdown-content code:not(:where(.not-content *)) { font-family: inherit; font-weight: 600; }
+
+footer > .meta { margin-top: 0; }

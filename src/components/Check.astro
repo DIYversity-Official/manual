@@ -1,0 +1,20 @@
+<div class="check not-content">
+  <strong>확인</strong>
+  <div><slot /></div>
+</div>
+
+<style>
+  .check {
+    display: flex;
+    gap: 0.75rem;
+    margin: 1.25rem 0;
+    padding: 0.875rem 1rem;
+    border-radius: 0.75rem;
+    background: var(--m-check-bg);
+    color: var(--sl-color-white);
+    line-height: 1.65;
+  }
+  strong { flex: none; color: var(--m-check-text); font-weight: 700; }
+  .check :global(p) { margin: 0; }
+  .check :global(a) { color: inherit; }
+</style>

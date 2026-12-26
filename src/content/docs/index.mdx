@@ -1,0 +1,19 @@
+---
+title: 어떤 제품인가요?
+description: DIYversity 라인조명과 다운라이트 제어기 사용 설명서입니다.
+template: splash
+pagefind: false
+---
+import ProductCard from '../../components/ProductCard.astro';
+import SearchBox from '../../components/SearchBox.astro';
+import line from '../../assets/home/line.png';
+import downlight from '../../assets/home/downlight.png';
+import { wiki } from '../../links';
+
+<div class="home not-content">
+  <div class="products">
+    <ProductCard href="line/" name="라인조명" desc="LED 라인을 연결하는 제어기" image={line} />
+    <ProductCard href={wiki.downlight} name="다운라이트" desc="전구를 6개까지 연결하는 제어기" image={downlight} note="새 매뉴얼은 준비 중이라 지금 쓰는 매뉴얼이 열립니다." />
+  </div>
+  <SearchBox />
+</div>

@@ -1,0 +1,7 @@
+---
+import Default from '@astrojs/starlight/components/MarkdownContent.astro';
+const { searchWords } = Astro.locals.starlightRoute.entry.data;
+---
+
+<Default><slot /></Default>
+{searchWords.length > 0 && <p hidden>{searchWords.join(' ')}</p>}
