@@ -111,3 +111,7 @@ dialog.zoomed > div { overflow-x: auto; }
 
 /* 검색 결과가 없을 때 */
 site-search .no-result a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--sl-color-white); }
+
+/* 문구 모음에서 찾아온 자리 */
+.phrase { scroll-margin-top: calc(var(--sl-nav-height) + 4rem); }
+.phrase:target { background: var(--sl-color-accent-low); border-radius: 0.25rem; }

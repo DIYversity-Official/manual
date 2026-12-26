@@ -1,4 +1,4 @@
-import { Tabs, TabItem, Figure, Check, Trouble, Only } from '~/ui';
+import { Tabs, TabItem, Figure, Check, Trouble, Phrase, Only } from '~/ui';
 import lineLabel from '~/assets/line/label.png';
 import downlightLabel from '~/assets/illust/dl-label.png';
 import ResetShort from '~/shared/ResetShort.mdx';
@@ -31,7 +31,7 @@ import first from '~/assets/app/first-screen.png';
     2. `DIYversity-` 뒤에 영문과 숫자 12자리가 붙은 이름을 누릅니다.
     3. 비밀번호 **`dv112233`** 을 넣고 연결합니다.
 
-    **인터넷 연결 없음**이라고 나와도 정상입니다.
+    <Phrase text="인터넷 연결 없음" />이라고 나와도 정상입니다.
   </TabItem>
 </Tabs>
 
@@ -39,7 +39,7 @@ import first from '~/assets/app/first-screen.png';
 
 <Tabs syncKey="phone">
   <TabItem label="안드로이드">
-    WiFi 이름 아래의 **네트워크에 로그인하세요**를 누릅니다. 나오지 않으면 인터넷 앱 주소창에 **`http://4.3.2.1`** 을 넣습니다.
+    WiFi 이름 아래의 <Phrase text="네트워크에 로그인하세요" />를 누릅니다. 나오지 않으면 인터넷 앱 주소창에 **`http://4.3.2.1`** 을 넣습니다.
   </TabItem>
   <TabItem label="아이폰">
     사파리 주소창에 **`http://4.3.2.1`** 을 넣습니다.
@@ -63,7 +63,7 @@ import first from '~/assets/app/first-screen.png';
 
 <Trouble title="제어기 화면이 비어 있거나 안 열려요">
   - 휴대폰의 **모바일 데이터를 끄고** 다시 엽니다. 끈 동안에는 첫 화면의 **메뉴얼 보기**가 열리지 않습니다.
-  - 크롬에서 **이 사이트는 보안 연결을 지원하지 않습니다**가 나오면 **사이트로 이동**을 누릅니다.
+  - 크롬에서 <Phrase text="이 사이트는 보안 연결을 지원하지 않습니다" />가 나오면 **사이트로 이동**을 누릅니다.
 </Trouble>
 <Trouble title="다시 해도 앱에 안 나타나요">
   공유기 비밀번호를 잘못 넣은 경우가 가장 많습니다. 공장초기화한 뒤 처음부터 다시 하세요. 방법은 바로 아래에 있습니다.

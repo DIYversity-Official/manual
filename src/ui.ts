@@ -8,4 +8,5 @@ export { default as Only } from './components/Only.astro';
 export { default as SearchBox } from './components/SearchBox.astro';
 export { default as Shot } from './components/Shot.astro';
 export { default as Trouble } from './components/Trouble.astro';
+export { default as Phrase } from './components/Phrase.astro';
 export { Tabs, TabItem } from '@astrojs/starlight/components';

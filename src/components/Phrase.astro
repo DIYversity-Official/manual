@@ -1,0 +1,8 @@
+---
+/** 본문에서 설명하는 화면 문구. 제목으로 만든 주소가 있고 "화면에 뜬 문구로 찾기" 쪽에 저절로 들어갑니다. (Messages.astro) */
+import { slug } from '../slug';
+interface Props { text: string }
+const { text } = Astro.props;
+---
+
+<strong class="phrase" id={slug(text)}>{text}</strong>

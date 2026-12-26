@@ -11,13 +11,14 @@ const isHelp = id.split('/')[1] === 'help';
 <script>
   const troubles = [...document.querySelectorAll<HTMLDetailsElement>('details.trouble')];
 
-  // 접힌 칸의 주소로 들어오면 그 칸을 펴서 보여 줍니다.
+  // 접힌 칸이나 가려진 탭 안의 주소로 들어오면 그 자리를 펴서 보여 줍니다.
   const openTarget = () => {
     const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
     const details = target?.closest<HTMLDetailsElement>('details.trouble');
-    if (!details) return;
-    details.open = true;
-    details.scrollIntoView();
+    const panel = target?.closest('[role="tabpanel"][hidden]');
+    if (details) details.open = true;
+    if (panel) document.getElementById(panel.getAttribute('aria-labelledby')!)?.click();
+    if (details || panel) (details ?? target)!.scrollIntoView();
   };
   openTarget();
   addEventListener('hashchange', openTarget);

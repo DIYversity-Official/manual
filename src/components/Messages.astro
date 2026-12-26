@@ -1,7 +1,7 @@
 ---
 /**
- * 화면에 뜨는 문구 모음. 글을 따로 두지 않고, 접힌 칸(Trouble) 제목에 따옴표로 적힌 문구를 모아 그 칸으로 잇습니다.
- * 문구가 바뀌면 접힌 칸의 제목만 고치면 됩니다.
+ * 화면에 뜨는 문구 모음. 글을 따로 두지 않고, 접힌 칸(Trouble) 제목에 따옴표로 적힌 문구와
+ * 본문의 <Phrase text="…" />를 모아 그 자리로 잇습니다. 문구가 바뀌면 그 자리만 고치면 됩니다.
  */
 import { whereIs } from '../products';
 import { slug } from '../slug';
@@ -11,35 +11,37 @@ const sources = {
   ...import.meta.glob<string>('../content/docs/*/{start,help,how,screen}/*.mdx', { query: '?raw', import: 'default', eager: true }),
 };
 const groups = [
-  ['등록과 공유기 연결', ['start/4-add', 'help/wifi', 'how/change-router']],
+  ['등록과 공유기 연결', ['start/4-add', 'help/wifi', 'help/manual-setup', 'how/change-router']],
   ['앱, 루틴, 위젯', ['help/app', 'how/routine', 'how/widget', 'screen/app-devices']],
-  ['조명', ['help/light', 'how/color', 'how/layout', 'how/length', 'how/with-line']],
+  ['조명', ['help/light', 'how/color', 'how/layout', 'how/length', 'how/with-line', 'screen/settings']],
   ['전원 보호', ['help/power']],
   ['그룹과 마법사', ['help/group', 'how/group-add', 'how/group-wizard', 'screen/group-gap']],
   ['시퀀스와 센서', ['help/sequence', 'how/sensor', 'how/wall-switch', 'how/schedule']],
   ['업데이트', ['help/update', 'start/5-use']],
 ] as const;
 
-/** 한 쪽에서 이 제품에 보이는 접힌 칸의 제목 */
-const titlesOf = (page: string) => {
+/** 한 쪽에서 이 제품에 보이는 문구와 그 자리 */
+const phrasesOf = (page: string) => {
   const text = [sources[`../content/docs/${product}/${page}.mdx`], sources[`../shared/${page}.mdx`]].filter(Boolean).join('\n');
   let only: string | undefined;
   return text.split('\n').flatMap((line) => {
     only = line.match(/<Only product="(\w+)">/)?.[1] ?? only;
-    const title = (!only || only === product) && line.match(/<Trouble title="([^"]+)"/)?.[1];
+    const isShown = !only || only === product;
     if (line.includes('</Only>')) only = undefined;
-    return title ? [title] : [];
+    if (!isShown) return [];
+    const text = line.match(/<Phrase text="([^"]+)"/)?.[1];
+    if (text) return [{ phrase: text, id: slug(text) }];
+    const title = line.match(/<Trouble title="([^"]+)"/)?.[1] ?? '';
+    return [...title.matchAll(/'([^']+)'/g)].map(([, phrase]) => ({ phrase, id: slug(title) }));
   });
 };
 const seen = new Set<string>();
 const list = groups.map(([name, pages]) => ({
   name,
   items: pages.flatMap((page) =>
-    titlesOf(page).flatMap((title) =>
-      [...title.matchAll(/'([^']+)'/g)]
-        .map(([, phrase]) => ({ phrase, href: `../../${page}/#${slug(title)}` }))
-        .filter(({ phrase }) => !seen.has(phrase) && seen.add(phrase)),
-    ),
+    phrasesOf(page)
+      .filter(({ phrase }) => !seen.has(phrase) && seen.add(phrase))
+      .map(({ phrase, id }) => ({ phrase, href: `../../${page}/#${id}` })),
   ),
 }));
 ---

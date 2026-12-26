@@ -30,9 +30,12 @@
 | `<Clip name="wizard" label="…" />` | 누르면 재생되는 영상 |
 | `<Check>…</Check>` | 이 단계가 끝난 모습 |
 | `<Trouble title="…">…</Trouble>` | 막힐 때만 펴 보는 칸 |
+| `<Phrase text="…" />` | 본문에서 설명하는 화면 문구 |
 | `<Only product="line">…</Only>` | 공통 글에서 한 제품에만 보일 부분. 안에 `##` 제목은 넣지 않습니다. |
 
 공통 글로 새 쪽을 만들 때는 `src/shared/`에 글을 쓰고, 두 제품 폴더에 기존 쪽(예: `line/how/routine.mdx`)과 같은 모양의 짧은 파일을 만든 뒤 `astro.config.mjs`의 `pages`에 더합니다.
+
+"화면에 뜬 문구로 찾기" 쪽은 `Trouble` 제목에 작은따옴표로 적은 문구와 `Phrase`를 모아 저절로 만듭니다.
 
 ## 지킬 것
 
