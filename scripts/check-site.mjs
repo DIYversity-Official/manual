@@ -1,4 +1,4 @@
-// 빌드한 사이트에서 깨진 내부 링크, 없는 그림, 설명 글(alt) 없는 그림, 그대로 드러난 기호(** :::), "기입 예정"을 찾습니다. 하나라도 있으면 게시를 멈춥니다.
+// 빌드한 사이트에서 깨진 내부 링크, 없는 그림, 설명 글(alt) 없는 그림, 두 번 쓰인 자리 이름, 그대로 드러난 기호(** :::), "기입 예정"을 찾습니다. 하나라도 있으면 게시를 멈춥니다.
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -27,6 +27,9 @@ for (const file of files) {
       if (!fs.readFileSync(found, 'utf8').includes(`id="${id}"`)) problems.push(`${file}: 없는 자리 ${value}`);
     }
   }
+  const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id);
+  const twice = ids.find((id, i) => /[가-힣]/.test(id) && ids.indexOf(id) !== i);
+  if (twice) problems.push(`${file}: 같은 자리 이름이 두 번 나옵니다 "${twice}"`);
   for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
     if (!/\salt(=|\s|>)/.test(tag)) problems.push(`${file}: 설명 글이 없는 그림 ${tag.slice(0, 90)}`);
   }

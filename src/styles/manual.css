@@ -69,6 +69,8 @@ site-search > button, starlight-menu-button button { min-width: 2.75rem; min-hei
   transform: rotate(45deg) translate(-2px, -2px);
 }
 .sl-markdown-content details.trouble[open] > summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
+.sl-markdown-content details.trouble > summary > h3 { margin: 0; font-size: inherit; font-weight: inherit; line-height: inherit; letter-spacing: normal; }
+.sl-markdown-content details.trouble { scroll-margin-top: calc(var(--sl-nav-height) + 1rem); }
 .sl-markdown-content details.trouble > .body { padding: 0 0.25rem 1rem; }
 
 /* 첫 화면 */
@@ -95,3 +97,17 @@ footer > .meta { margin-top: 0; }
 
 .sl-markdown-content .starlight-aside--tip { --sl-color-asides-text-accent: var(--sl-color-white); --sl-color-asides-border: var(--sl-color-gray-3); background: var(--m-soft); }
 .sl-markdown-content .starlight-aside--tip a { color: inherit; }
+
+.home .safety { margin: 0; color: var(--sl-color-gray-2); }
+.home .safety a { display: inline-block; padding-block: 0.35rem; color: var(--sl-color-white); }
+
+/* 크게 보는 그림 */
+dialog.zoomed { max-width: 96vw; max-height: 94dvh; padding: 0; border: 0; border-radius: 0.75rem; background: #fff; }
+dialog.zoomed::backdrop { background: rgb(0 0 0 / 0.75); }
+dialog.zoomed > button { position: sticky; top: 0; width: 100%; min-height: 2.75rem; border: 0; background: #14171c; color: #fff; font: inherit; cursor: pointer; }
+dialog.zoomed img { display: block; max-width: none; width: auto; }
+@media (min-width: 50rem) { dialog.zoomed img { max-width: 96vw; } }
+dialog.zoomed > div { overflow-x: auto; }
+
+/* 검색 결과가 없을 때 */
+site-search .no-result a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--sl-color-white); }

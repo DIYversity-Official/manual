@@ -5,7 +5,7 @@ const { product } = whereIs(Astro.locals.starlightRoute.entry.id);
 ---
 
 {/* 제품 쪽에서 찾으면 그 제품만 먼저 보여 줍니다. 검색창의 "제품" 칸에서 바꿀 수 있습니다. */}
-<div class="find-in" data-find-in={product && products[product].name}><Default /></div>
+<div class="find-in" data-find-in={product && products[product].name} data-help={product && `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${product}/help/`}><Default /></div>
 
 <script>
   const box = document.querySelector<HTMLElement>('[data-find-in]');
@@ -19,6 +19,21 @@ const { product } = whereIs(Astro.locals.starlightRoute.entry.id);
       if (!mine.checked) mine.click();
     });
     watch.observe(box, { childList: true, subtree: true });
+  }
+  // 찾은 것이 없으면 증상으로 찾는 쪽을 이어 줍니다.
+  if (box?.dataset.help) {
+    const help = document.createElement('p');
+    help.className = 'no-result';
+    const link = document.createElement('a');
+    link.href = box.dataset.help;
+    link.textContent = '증상으로 찾기';
+    help.append(link);
+    new MutationObserver(() => {
+      const message = box.querySelector('.pagefind-ui__message');
+      const isEmpty = message?.textContent?.includes('맞는 내용이 없습니다');
+      if (isEmpty && message!.nextElementSibling !== help) message!.after(help);
+      else if (!isEmpty && help.isConnected) help.remove();
+    }).observe(box, { childList: true, subtree: true, characterData: true });
   }
 </script>
 

@@ -1,5 +1,5 @@
 ---
-/** 누르면 재생되는 짧은 영상(소리 없음). name은 src/assets/clip 아래의 파일 이름입니다. */
+/** 누르면 재생되는 짧은 영상(소리 없음). name은 src/assets/clip 아래의 파일 이름입니다. 실제 모습(photo)을 보여 주는 짧은 영상은 되풀이합니다. */
 import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
 interface Props { name: string; label: string; kind?: 'photo' | 'screen'; caption?: string }
@@ -13,7 +13,7 @@ const poster = await getImage({ src: first, width: first.width });
 ---
 
 <figure class:list={['m-clip', kind]}>
-  <video controls playsinline muted preload="none" poster={poster.src} width={first.width} height={first.height} aria-label={label}>
+  <video controls playsinline muted loop={kind === 'photo'} preload="none" poster={poster.src} width={first.width} height={first.height} aria-label={label}>
     <source src={video} type="video/mp4" />
   </video>
   <figcaption>{caption ?? '▶ 를 누르면 영상으로 볼 수 있습니다. 소리는 없습니다.'}</figcaption>

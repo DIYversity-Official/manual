@@ -1,7 +1,53 @@
 ---
 import Default from '@astrojs/starlight/components/MarkdownContent.astro';
-const { searchWords } = Astro.locals.starlightRoute.entry.data;
+const { id, data: { searchWords } } = Astro.locals.starlightRoute.entry;
+const isHelp = id.split('/')[1] === 'help';
 ---
 
+{isHelp && <button type="button" class="open-all not-content" data-open-all data-pagefind-ignore hidden>모두 펴기</button>}
 <Default><slot /></Default>
 {searchWords.length > 0 && <p hidden>{searchWords.join(' ')}</p>}
+
+<script>
+  const troubles = [...document.querySelectorAll<HTMLDetailsElement>('details.trouble')];
+
+  // 접힌 칸의 주소로 들어오면 그 칸을 펴서 보여 줍니다.
+  const openTarget = () => {
+    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    const details = target?.closest<HTMLDetailsElement>('details.trouble');
+    if (!details) return;
+    details.open = true;
+    details.scrollIntoView();
+  };
+  openTarget();
+  addEventListener('hashchange', openTarget);
+
+  const button = document.querySelector<HTMLButtonElement>('[data-open-all]');
+  if (button && troubles.length >= 4) {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      const open = troubles.some((d) => !d.open);
+      troubles.forEach((d) => (d.open = open));
+      button.textContent = open ? '모두 접기' : '모두 펴기';
+    });
+  }
+
+  // 인쇄할 때는 접힌 칸도 모두 나오게 합니다.
+  addEventListener('beforeprint', () => troubles.forEach((d) => (d.open = true)));
+</script>
+
+<style>
+  .open-all {
+    min-height: 2.75rem;
+    margin-bottom: 1rem;
+    padding: 0 1rem;
+    border: 1px solid var(--sl-color-gray-4);
+    border-radius: 0.5rem;
+    background: transparent;
+    color: var(--sl-color-white);
+    font: inherit;
+    font-size: var(--sl-text-sm);
+    cursor: pointer;
+  }
+  .open-all:hover { border-color: var(--sl-color-white); }
+</style>

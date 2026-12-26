@@ -1,9 +1,14 @@
 import { Tabs, TabItem, Figure, Check, Trouble, Only } from '~/ui';
 import lineLabel from '~/assets/line/label.png';
 import downlightLabel from '~/assets/illust/dl-label.png';
+import ResetShort from '~/shared/ResetShort.mdx';
 import first from '~/assets/app/first-screen.png';
 
-휴대폰을 제어기의 WiFi에 직접 연결해서 공유기를 설정합니다.
+휴대폰을 제어기의 WiFi에 직접 연결해서 공유기를 설정합니다. 라벨의 QR은 앱을 설치하기 전이나, 여러 대 가운데 **이 제어기만 골라 연결할 때**에도 씁니다.
+
+:::note
+휴대폰이 제어기 WiFi에 붙어 있는 동안에는 **인터넷이 끊길 수 있습니다.** 이 쪽을 닫거나 새로 고치지 말고 열어 두세요.
+:::
 
 ## 제어기 WiFi에 연결합니다
 
@@ -16,8 +21,10 @@ import first from '~/assets/app/first-screen.png';
       <Figure src={lineLabel} alt="라인조명 제어기 라벨. 1번은 최초 접속 QR, 2번은 매뉴얼 QR, 3번은 S/N" caption="그림의 QR은 예시입니다. 내 제어기의 라벨을 찍으세요." />
     </Only>
     <Only product="downlight">
-      <Figure src={downlightLabel} alt="다운라이트 제어기 라벨. 최초 접속 QR과 매뉴얼 QR, 단자 이름이 있음" caption="그림의 QR은 예시입니다. 내 제어기의 라벨을 찍으세요." />
+      <Figure src={downlightLabel} alt="다운라이트 제어기 라벨. 1번은 최초 접속 QR, 2번은 매뉴얼 QR, 3번은 S/N" caption="그림의 QR은 예시입니다. 내 제어기의 라벨을 찍으세요." />
     </Only>
+
+    ② 는 사용 설명서를 여는 **매뉴얼 QR**, ③ 은 문의할 때 알려 줄 **S/N**(제품 번호)입니다.
   </TabItem>
   <TabItem label="WiFi 목록에서 고르기">
     1. 휴대폰의 WiFi 설정을 엽니다.
@@ -39,21 +46,36 @@ import first from '~/assets/app/first-screen.png';
   </TabItem>
 </Tabs>
 
+**새 제어기가 준비되었습니다** 화면이 나오면 연결된 것입니다.
+
 <Figure kind="screen" src={first} alt="새 제어기가 준비되었습니다 화면. WiFi 연결 설정 버튼에 표시가 있음" />
 
 ## 공유기를 연결하고 돌아옵니다
 
-1. **WiFi 연결 설정**을 누르고 집 공유기를 고릅니다.
-2. 공유기 비밀번호를 넣고 **연결**을 누릅니다.
+제어기는 **2.4GHz** WiFi만 씁니다. 이름에 `5G`가 붙은 WiFi는 목록에 나오지 않습니다.
+
+1. **WiFi 연결 설정**을 누르고 집 공유기를 고릅니다. **검색 중…** 이 나오면 몇 초 기다립니다.
+2. 공유기 비밀번호를 넣고 **연결**을 누릅니다. 비밀번호가 없는 WiFi면 비워 둡니다.
 3. 휴대폰의 WiFi를 **집 공유기**로 되돌립니다.
 4. DIYversity 앱을 엽니다.
 
 <Check>앱 홈에 제어기가 나타납니다. 이어서 [앱에서 켜 보기](../../start/5-use/)로 가세요.</Check>
 
 <Trouble title="제어기 화면이 비어 있거나 안 열려요">
-  - 휴대폰의 **모바일 데이터를 끄고** 다시 엽니다.
+  - 휴대폰의 **모바일 데이터를 끄고** 다시 엽니다. 끈 동안에는 첫 화면의 **메뉴얼 보기**가 열리지 않습니다.
   - 크롬에서 **이 사이트는 보안 연결을 지원하지 않습니다**가 나오면 **사이트로 이동**을 누릅니다.
 </Trouble>
 <Trouble title="다시 해도 앱에 안 나타나요">
-  공유기 비밀번호를 잘못 넣은 경우가 가장 많습니다. [공장초기화](../reset/)한 뒤 처음부터 다시 하세요.
+  공유기 비밀번호를 잘못 넣은 경우가 가장 많습니다. 공장초기화한 뒤 처음부터 다시 하세요. 방법은 바로 아래에 있습니다.
 </Trouble>
+<Trouble title="공장초기화는 어떻게 하나요?">
+  <ResetShort />
+</Trouble>
+<Trouble title="첫 화면의 버튼은 무엇인가요?">
+  - **제어 화면 열기**: 공유기 없이 바로 조명을 켜고 연출을 바꿉니다.
+  - **WiFi 연결 설정**: 제어기를 집 공유기에 연결합니다.
+  - **메뉴얼 보기**: 사용 설명서를 엽니다. 인터넷이 필요하므로 휴대폰의 **모바일 데이터가 켜져 있어야** 합니다.
+
+  이 화면은 공유기 연결을 마치면 다시 나오지 않습니다. 설치를 마친 뒤에도 예전 화면이 남아 보이면 **제어 화면 열기**를 누르세요.
+</Trouble>
+

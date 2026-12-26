@@ -14,11 +14,37 @@ const width = kind === 'screen' ? 540 : Math.min(src.width, 1200);
 
 <figure class:list={['m-figure', kind]}>
   {/* 등록하는 동안 인터넷이 끊겨도 그림이 보이도록 쪽을 열 때 모두 받습니다. */}
-  <Image src={src} alt={alt} width={width} loading="eager" />
+  <button type="button" data-zoom aria-label={`그림 크게 보기: ${alt}`}><Image src={src} alt={alt} width={width} loading="eager" /></button>
   {caption && <figcaption>{caption}</figcaption>}
 </figure>
 
+<script>
+  // 그림을 누르면 크게 봅니다. 휴대폰에서는 화면보다 크게 띄우고 밀어서 봅니다.
+  let dialog: HTMLDialogElement | undefined;
+  document.addEventListener('click', (event) => {
+    const img = (event.target as Element).closest('[data-zoom]')?.querySelector('img');
+    if (!img) return;
+    if (!dialog) {
+      dialog = document.createElement('dialog');
+      dialog.className = 'zoomed';
+      const close = document.createElement('button');
+      close.type = 'button';
+      close.textContent = '닫기';
+      const frame = document.createElement('div');
+      frame.append(new Image());
+      dialog.append(close, frame);
+      dialog.addEventListener('click', () => dialog?.close());
+      document.body.append(dialog);
+    }
+    const big = dialog.querySelector('img')!;
+    big.src = img.currentSrc || img.src;
+    big.alt = img.alt;
+    dialog.showModal();
+  });
+</script>
+
 <style>
+  button { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; cursor: zoom-in; }
   figure { margin: 1rem 0; }
   figure :global(img) {
     display: block;

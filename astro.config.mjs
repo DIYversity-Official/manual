@@ -25,7 +25,7 @@ const pages = [
     ['색온도와 연출 바꾸기', 'color', 'downlight'],
     ['전구 배치와 묶음 정하기', 'layout', 'downlight'],
     ['전구 사이 거리 넣기', 'length', 'downlight'],
-    ['라인조명과 나란히 설치하기', 'with-line', 'downlight'],
+    ['라인조명과 함께 설치하기', 'with-line', 'downlight'],
     ['여러 조명을 함께 움직이기', 'group-add'],
     ['마법사로 한 번에 설정하기', 'group-wizard'],
     ['벽 스위치로 켤 때 연출 넣기', 'wall-switch'],
@@ -57,6 +57,8 @@ const pages = [
     ['시퀀스와 센서', 'sequence'],
     ['업데이트', 'update'],
     ['공장초기화', 'reset'],
+    ['화면에 뜬 문구로 찾기', 'messages'],
+    ['문의하기', 'contact'],
   ]],
   ['제품 정보', 'info', [
     ['각 부분의 이름', 'parts'],
