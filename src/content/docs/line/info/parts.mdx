@@ -1,0 +1,36 @@
+---
+title: 각 부분의 이름
+description: 라인조명 제어기의 단자, 커넥터, 버튼과 LED 라인의 종류
+searchWords: [구성품, 버튼, 커넥터, 단자, LINE 5V, LINE 12V, CCT, S/N, 시리얼]
+---
+import { Figure } from '~/ui';
+import power from '~/assets/line/parts-power.png';
+import led from '~/assets/line/parts-led.png';
+import label from '~/assets/line/label.png';
+
+## 제어기
+
+<Figure src={power} alt="라인조명 제어기의 전원 쪽. 1번은 DC 잭과 그 옆의 전선 단자, 3번은 작은 구멍 안의 초기화 버튼" />
+<Figure src={led} alt="라인조명 제어기의 LED 쪽. 2번은 끝에 있는 검은색 커넥터" />
+
+- ① **전원 입력**: 24V DC를 연결합니다. DC 잭과 전선 단자 중 하나만 씁니다.
+- ② **LED 출력 커넥터**: LED 라인을 연결합니다. 별매 원거리 레이더 센서의 신호도 이곳으로 들어옵니다.
+- ③ **초기화 버튼**: 구멍 안쪽에 있습니다. 전원이 켜진 상태에서 5초 이상 누르면 [공장초기화](../../help/reset/)됩니다.
+
+## 라벨
+
+<Figure src={label} alt="라인조명 제어기 라벨. 1번은 최초 접속 QR, 2번은 매뉴얼 QR, 3번은 S/N" caption="그림의 QR과 번호는 예시입니다." />
+
+- ① **최초 접속 QR**: 제어기의 WiFi에 바로 연결합니다.
+- ② **매뉴얼 QR**: 사용 설명서를 엽니다.
+- ③ **S/N**: 제품 번호입니다. 문의할 때 알려 주세요.
+
+## LED 라인의 종류
+
+제어기가 연결된 LED 라인을 스스로 알아봅니다. 기기 화면 **설정 → 장비**에 나옵니다.
+
+- **LINE 5V**: 컬러 LED입니다. 밝기, 색상, 연출을 바꿉니다.
+- **LINE 12V**: 흰색 전용 LED입니다. 밝기와 연출을 바꿉니다.
+- **LINE 12V CCT**: 컬러와 흰색 LED가 함께 있습니다. 색온도와 백색 LED 밝기도 바꿉니다.
+
+이름의 5V, 12V는 **LED 라인의 전압**입니다. 어댑터는 모두 24V를 씁니다.

@@ -1,4 +1,4 @@
-// 빌드한 사이트에서 깨진 내부 링크, 없는 그림, 설명 글(alt) 없는 그림, "기입 예정"을 찾습니다. 하나라도 있으면 게시를 멈춥니다.
+// 빌드한 사이트에서 깨진 내부 링크, 없는 그림, 설명 글(alt) 없는 그림, 그대로 드러난 기호(** :::), "기입 예정"을 찾습니다. 하나라도 있으면 게시를 멈춥니다.
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -17,7 +17,7 @@ const resolveFile = (pathname) => {
 for (const file of files) {
   const html = fs.readFileSync(path.join(dist, file), 'utf8');
   const url = 'https://site' + base + file.replaceAll(path.sep, '/').replace(/index\.html$/, '');
-  for (const [, attr, value] of html.matchAll(/\s(href|src)="([^"]*)"/g)) {
+  for (const [, attr, value] of html.matchAll(/\s(href|src|poster)="([^"]*)"/g)) {
     const target = new URL(value.replaceAll('&amp;', '&'), url);
     if (target.origin !== 'https://site') continue;
     const found = resolveFile(target.pathname);
@@ -30,6 +30,10 @@ for (const file of files) {
   for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
     if (!/\salt(=|\s|>)/.test(tag)) problems.push(`${file}: 설명 글이 없는 그림 ${tag.slice(0, 90)}`);
   }
+  // 굵은 글씨나 알림 상자의 기호가 그대로 보이는 곳
+  const text = html.replace(/<(script|style)\b.*?<\/\1>/gs, '').replace(/<[^>]+>/g, ' ');
+  const raw = text.match(/.{0,30}(\*\*|:::).{0,30}/);
+  if (raw) problems.push(`${file}: 기호가 그대로 보입니다 "${raw[0].trim()}"`);
   if (html.includes('기입 예정')) problems.push(`${file}: "기입 예정"이 보입니다`);
 }
 

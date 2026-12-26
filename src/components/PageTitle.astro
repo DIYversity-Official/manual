@@ -1,14 +1,17 @@
 ---
-import { setupSteps } from '../setup';
-const { data } = Astro.locals.starlightRoute.entry;
+import { products, sections, whereIs } from '../products';
+const { id, data } = Astro.locals.starlightRoute.entry;
 const step = data.setupStep;
+const { product, section, isSectionTop } = whereIs(id);
+const name = product && products[product].name;
+const steps = product ? products[product].steps : [];
 ---
 
 {step && (
   <nav class="progress" aria-label="처음 설치 단계" data-pagefind-ignore>
-    <p>라인조명 처음 설치 <b>{step} / {setupSteps.length}</b></p>
+    <p>{name} 처음 설치 <b>{step} / {steps.length}</b></p>
     <ol>
-      {setupSteps.map((s, i) => (
+      {steps.map((s, i) => (
         <li>
           <a href={`../${s.slug}/`} aria-current={i + 1 === step ? 'step' : undefined} class:list={{ on: i < step }}>
             <span class="sr-only">{i + 1}단계 {s.label}</span>
@@ -20,7 +23,15 @@ const step = data.setupStep;
   </nav>
 )}
 
+{!step && product && section && (
+  <p class="where" data-pagefind-ignore>
+    <a href={isSectionTop ? '../' : '../../'}>{name}</a>
+    {!isSectionTop && <><span aria-hidden="true">›</span><a href="../">{sections[section]}</a></>}
+  </p>
+)}
+
 <h1 id="_top">{data.title}</h1>
+{name && <span hidden data-pagefind-filter={`제품:${name}`} data-pagefind-meta={`title:${data.title} · ${name}`} />}
 
 <style>
   h1 {
@@ -33,6 +44,10 @@ const step = data.setupStep;
     word-break: keep-all;
     text-wrap: balance;
   }
+  .where { display: flex; gap: 0.5rem; align-items: center; margin: 0; font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
+  .where a { display: inline-flex; align-items: center; min-height: 2.75rem; color: inherit; text-decoration: none; }
+  .where a:hover { color: var(--sl-color-white); text-decoration: underline; }
+  .where + h1 { margin-top: 0; }
   .progress p {
     display: flex;
     justify-content: space-between;
@@ -49,14 +64,14 @@ const step = data.setupStep;
     padding: 0;
   }
   li { flex: 1; }
-  a {
+  ol a {
     display: flex;
     justify-content: space-evenly;
     align-items: center;
     height: 2.75rem;
     position: relative;
   }
-  a::before {
+  ol a::before {
     content: '';
     position: absolute;
     inset: 0.8rem 0;

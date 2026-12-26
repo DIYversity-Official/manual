@@ -1,0 +1,76 @@
+import { Figure, Check, Trouble, Only } from '~/ui';
+import resetLine from '~/assets/illust/reset-line.png';
+import resetDownlight from '~/assets/illust/reset-downlight.png';
+
+제어기를 처음 산 상태로 되돌립니다. 다른 곳으로 옮기거나 처음부터 다시 설치할 때 합니다.
+
+:::caution
+공유기 연결, 그룹, **시퀀스**, 조명 설정이 모두 지워지고 되돌릴 수 없습니다. 다시 쓸 시퀀스는 조건과 스텝을 미리 적어 두세요.
+:::
+
+공유기만 바꾸려면 초기화하지 말고 [다른 공유기로 바꾸기](../../how/change-router/)를 하세요.
+
+## 그룹의 마스터라면 먼저 슬레이브를 뺍니다
+
+마스터의 **그룹 연결** 탭에서 슬레이브마다 **✕** 를 누르고 한 번 더 눌러 확인합니다. 혼자 쓰는 제어기와 슬레이브는 이 단계를 건너뜁니다.
+
+## 초기화 버튼을 5초 이상 누릅니다
+
+1. 제어기의 **전원이 켜져 있는지** 봅니다.
+2. 라벨의 **Factory Reset** 화살표가 가리키는 구멍에 가는 핀을 넣어 **5초 이상** 누릅니다.
+
+<Only product="line"><Figure src={resetLine} alt="라인조명 제어기의 작은 구멍에 가는 핀을 넣어 5초 이상 누르는 모습" /></Only>
+<Only product="downlight"><Figure src={resetDownlight} alt="다운라이트 제어기의 작은 구멍에 가는 핀을 넣어 5초 이상 누르는 모습" /></Only>
+
+<Only product="line">
+
+3. LED 전체가 **빨간색**으로 바뀌면 손을 뗍니다. 잠시 뒤 스스로 다시 켜집니다.
+
+</Only>
+<Only product="downlight">
+
+3. 손을 떼고 기다립니다. 다시 켜지면 연결된 전구를 스스로 다시 찾습니다.
+
+</Only>
+
+<Check>폰의 WiFi 목록에 `DIYversity-`와 12자리로 된 이름이 다시 나타납니다.</Check>
+
+이어서 [앱에서 등록하기](../../start/4-add/)부터 다시 설치하세요. 다시 등록하면 앱 홈의 원래 자리로 돌아옵니다.
+
+<Only product="downlight">
+
+전구 배치도 지워졌으니 [전구 배치](../../how/layout/)를 다시 하세요.
+
+</Only>
+
+## 막히면
+
+<Only product="line">
+  <Trouble title="LED가 주황색으로 바뀌었어요">
+    일부가 덜 지워졌습니다. 다시 켜진 뒤 한 번 더 5초 누르세요. 모션인식센서를 연결했는데 계속 주황색이면 센서 연결을 확인하세요.
+  </Trouble>
+  <Trouble title="5초를 눌러도 색이 안 바뀌어요">
+    모션인식센서가 연결되어 있으면 몇 초 더 걸립니다. 그동안 전원을 끄지 마세요.
+  </Trouble>
+  <Trouble title="초기화한 뒤 LED가 한 알씩 깜빡여요">
+    정상입니다. 켜지고 약 12초 뒤 LED 개수를 다시 셉니다. 최대 4분 걸립니다.
+  </Trouble>
+</Only>
+<Trouble title="제어기가 아예 켜지지 않아요">
+  전원을 꽂을 때부터 버튼을 누르고 있으면 켜지지 않습니다. 전원을 빼고, 버튼을 누르지 않은 채로 다시 꽂으세요.
+</Trouble>
+<Trouble title="그룹 목록에 '연결 끊김'으로 남아 있어요">
+  초기화할 때 마스터가 꺼져 있었거나 멀리 있었던 것입니다. 구성 목록에서 **✕** 로 지우세요.
+</Trouble>
+<Trouble title="다시 그룹에 넣고 싶어요">
+  마스터의 **그룹 연결 → ＋ 주변 기기 검색**에서 추가하세요. [여러 조명을 함께 움직이기](../../how/group-add/)
+</Trouble>
+<Trouble title="무엇이 남나요?">
+  제어기의 버전만 그대로입니다. 고장 문의에 쓸 동작 기록도 지워집니다.
+
+  <Only product="line">
+
+  모션인식센서의 최대 감지 거리와 무인 지연 시간은 처음 값으로 돌아갑니다. 감도는 남을 수 있으니 [설정 탭](../../screen/settings/)의 **자동 문턱 보정**으로 다시 맞추세요.
+
+  </Only>
+</Trouble>

@@ -5,10 +5,8 @@ setupStep: 4
 tableOfContents: false
 searchWords: [와이파이, 연결 안 됨, 기기 등록, 새 기기 추가, 안 보여요, 안보여요, 페어링]
 ---
-import Check from '../../../../components/Check.astro';
-import Trouble from '../../../../components/Trouble.astro';
-import AddInApp from '../../../../shared/AddInApp.mdx';
-import { wiki } from '../../../../links';
+import { Check, Trouble } from '~/ui';
+import AddInApp from '~/shared/AddInApp.mdx';
 
 <AddInApp />
 
@@ -26,9 +24,9 @@ import { wiki } from '../../../../links';
 </Trouble>
 <Trouble title="앱 홈에 제어기가 안 나타나요">
   - 휴대폰이 제어기와 **같은 공유기**에 연결되어 있는지 봅니다.
-  - 아이폰은 **설정 → DIYversity → 로컬 네트워크**를 켭니다.
-  - 공유기 비밀번호를 잘못 넣은 경우가 가장 많습니다. <a href={wiki.reset}>공장초기화</a>한 뒤 이 단계를 다시 하세요.
+  - 아이폰은 **설정 → 개인정보 보호 및 보안 → 로컬 네트워크**에서 **DIYversity**를 켭니다.
+  - 공유기 비밀번호를 잘못 넣은 경우가 가장 많습니다. [공장초기화](../../help/reset/)한 뒤 이 단계를 다시 하세요.
 </Trouble>
 <Trouble title="두 번째 제어기를 더하려고 해요">
-  이미 쓰는 그룹에 더할 때는 <a href={wiki.group}>그룹 연결</a>의 **주변 기기 검색**으로 추가하세요. 공유기 설정까지 함께 넘어갑니다.
+  이미 쓰는 그룹에 더할 때는 [여러 조명을 함께 움직이기](../../how/group-add/)의 **주변 기기 검색**으로 추가하세요. 공유기 설정까지 함께 넘어갑니다.
 </Trouble>

@@ -5,12 +5,10 @@ setupStep: 1
 tableOfContents: false
 searchWords: [구성품, 와이파이, 어플, 아답터, 다운로드]
 ---
-import Figure from '../../../../components/Figure.astro';
-import Check from '../../../../components/Check.astro';
-import Trouble from '../../../../components/Trouble.astro';
-import power from '../../../../assets/line/parts-power.png';
-import led from '../../../../assets/line/parts-led.png';
-import { stores, wiki } from '../../../../links';
+import { Figure, Check, Trouble } from '~/ui';
+import power from '~/assets/line/parts-power.png';
+import led from '~/assets/line/parts-led.png';
+import { stores } from '~/links';
 
 :::danger
 - 배선은 **어댑터를 콘센트에서 뺀 상태**에서 합니다.
@@ -47,5 +45,5 @@ import { stores, wiki } from '../../../../links';
   공유기가 없어도 제어기에 직접 연결해서 조명을 켜고 연출을 바꿀 수 있습니다. 4단계에서 기기 화면이 열리면 **제어 화면 열기**를 누르세요.
 </Trouble>
 <Trouble title="안전 주의를 모두 보고 싶어요">
-  욕실 설치, 청소, 사용 중 주의까지 <a href={wiki.safety}>안전을 위해 주의하기</a>에 있습니다.
+  욕실 설치, 청소, 사용 중 주의까지 [안전을 위해 주의하기](../../info/safety/)에 있습니다.
 </Trouble>

@@ -1,0 +1,13 @@
+---
+/** 앱과 기기 화면 그림. name은 src/assets/screen 아래의 경로에서 .png를 뺀 것입니다. */
+import type { ImageMetadata } from 'astro';
+import Figure from './Figure.astro';
+interface Props { name: string; alt: string; caption?: string }
+const { name, alt, caption } = Astro.props;
+const screens = import.meta.glob<{ default: ImageMetadata }>('../assets/screen/**/*.png');
+const load = screens[`../assets/screen/${name}.png`];
+if (!load) throw new Error(`화면 그림이 없습니다: ${name}`);
+const { default: src } = await load();
+---
+
+<Figure kind="screen" src={src} alt={alt} caption={caption} />

@@ -1,8 +1,10 @@
 ---
-import { setupSteps } from '../setup';
-const step = Astro.locals.starlightRoute.entry.data.setupStep;
-const prev = step ? setupSteps[step - 2] : undefined;
-const next = step ? setupSteps[step] : undefined;
+import { products, whereIs } from '../products';
+const { id, data } = Astro.locals.starlightRoute.entry;
+const { product } = whereIs(id);
+const step = product && data.setupStep;
+const prev = step ? products[product].steps[step - 2] : undefined;
+const next = step ? products[product].steps[step] : undefined;
 ---
 
 {step && (prev || next) && (

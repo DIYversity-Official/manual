@@ -1,0 +1,27 @@
+---
+title: 제품 규격
+description: 다운라이트 제어기의 전원, 출력, 크기, 색온도와 오픈소스 고지
+searchWords: [크기, 전압, 전류, 사양, 스펙, 용량, 250mA, 오픈소스, 라이선스]
+tableOfContents: false
+---
+import { Figure } from '~/ui';
+import { firmwareRepo } from '~/links';
+import size from '~/assets/illust/dl-size.png';
+
+<Figure src={size} alt="다운라이트 제어기의 크기. 가로 105.2 mm, 세로 38.5 mm, 높이 17.1 mm" />
+
+| 항목 | 값 |
+|---|---|
+| 제품명 | DIYversity 다운라이트 제어기 |
+| 입력 전원 | 24V DC |
+| 입력 전류 한계 | 3,500 mA (넘으면 보호 동작) |
+| 출력 | 6채널, 채널마다 최대 250 mA |
+| 색온도 | 2700K ~ 6500K |
+| 그룹 | 9대까지 |
+| 크기 | 105.2 × 38.5 × 17.1 mm (단자 제외) |
+| 무선 | 2.4GHz WiFi |
+| 앱 | DIYversity (안드로이드, 아이폰) |
+
+## 오픈소스 고지
+
+이 제품의 펌웨어는 MIT 라이선스로 배포되던 시기의 **WLED** 프로젝트를 바탕으로 만들었습니다. 자세한 내용은 <a href={firmwareRepo}>펌웨어 배포 저장소</a>에 있습니다.

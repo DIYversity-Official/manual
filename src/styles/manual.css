@@ -75,7 +75,7 @@ site-search > button, starlight-menu-button button { min-width: 2.75rem; min-hei
 .home { display: grid; gap: 1rem; max-width: 52rem; }
 .home .products { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); }
 
-/* 알림 상자: 위험은 빨강, 주의는 주황 */
+/* 알림 상자: 위험은 빨강, 주의는 주황, 도움말은 회색 */
 :root { --sl-hue-red: 4; --sl-hue-orange: 38; }
 :root[data-theme='light'] {
   --sl-color-red-low: #fdeceb;
@@ -89,6 +89,9 @@ site-search > button, starlight-menu-button button { min-width: 2.75rem; min-hei
 /* 옆 목차에서 지금 보는 쪽 */
 .sidebar-content a[aria-current='page'] { background: #ffc81f; color: #14171c; }
 
-.sl-markdown-content code:not(:where(.not-content *)) { font-family: inherit; font-weight: 600; }
+.sl-markdown-content code { font-family: inherit; font-weight: 600; }
 
 footer > .meta { margin-top: 0; }
+
+.sl-markdown-content .starlight-aside--tip { --sl-color-asides-text-accent: var(--sl-color-white); --sl-color-asides-border: var(--sl-color-gray-3); background: var(--m-soft); }
+.sl-markdown-content .starlight-aside--tip a { color: inherit; }

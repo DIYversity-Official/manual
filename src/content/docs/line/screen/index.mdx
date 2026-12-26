@@ -1,0 +1,26 @@
+---
+title: 화면 설명
+description: 앱과 기기 화면의 버튼이 하는 일
+tableOfContents: false
+---
+import { Branches } from '~/ui';
+
+## 앱 화면
+
+<Branches items={[
+  { name: '앱 홈', desc: '조명 목록과 기기 칸', href: 'app-home/' },
+  { name: '기기 추가와 편집', desc: '이름 바꾸기, 숨기기, 삭제', href: 'app-devices/' },
+  { name: '앱 메뉴와 설정', desc: '도움말, 자동 검색, 테마', href: 'app-settings/' },
+]} />
+
+## 기기 화면
+
+앱 홈에서 조명을 누르면 열립니다.
+
+<Branches items={[
+  { name: '라이트 탭', desc: '전원, 밝기, 연출, 색상, 백색 LED', href: 'light/' },
+  { name: '그룹 연결 탭', desc: '순서, 방향, 딜레이, 혼자', href: 'group/' },
+  { name: '사이 거리와 여백', desc: '떨어진 조명 사이의 실제 거리', href: 'group-gap/' },
+  { name: '시퀀스 탭', desc: '저절로 실행되는 연출 순서', href: 'sequence/' },
+  { name: '설정 탭', desc: 'LED 개수, 구간 나누기, 전력, 센서, 시스템', href: 'settings/' },
+]} />

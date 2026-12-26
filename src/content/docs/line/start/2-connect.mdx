@@ -5,14 +5,10 @@ setupStep: 2
 tableOfContents: false
 searchWords: [배선, 결선, 아답터, 극성, 플러스, 마이너스, SMPS]
 ---
-import { Tabs, TabItem } from '@astrojs/starlight/components';
-import Figure from '../../../../components/Figure.astro';
-import Check from '../../../../components/Check.astro';
-import Trouble from '../../../../components/Trouble.astro';
-import led from '../../../../assets/line/parts-led.png';
-import adapter from '../../../../assets/line/power-adapter.png';
-import wire from '../../../../assets/line/power-wire.png';
-import { wiki } from '../../../../links';
+import { Tabs, TabItem, Figure, Check, Trouble } from '~/ui';
+import led from '~/assets/line/parts-led.png';
+import adapter from '~/assets/line/power-adapter.png';
+import wire from '~/assets/line/power-wire.png';
 
 :::danger
 어댑터를 **콘센트에서 뺀 상태**로 시작합니다. 전기는 다음 단계에서 넣습니다.
@@ -56,5 +52,5 @@ LED 라인을 어댑터에 바로 연결하지 마세요. LED가 망가집니다
   네. 5V용이든 12V용이든 제어기에는 24V를 넣습니다. LED에 맞는 전압은 제어기가 만들어 줍니다.
 </Trouble>
 <Trouble title="벽 스위치로 켜고 끄려고 해요">
-  벽 스위치가 전원을 끊는 설치와, 전원은 늘 켜 두고 스위치 신호만 받는 설치가 있습니다. 220V 배선은 반드시 전기 공사 자격이 있는 사람에게 맡기세요. 스위치를 켤 때의 연출은 <a href={wiki.sequence}>시퀀스</a>에서 만듭니다.
+  벽 스위치가 전원을 끊는 설치와, 전원은 늘 켜 두고 스위치 신호만 받는 설치가 있습니다. 220V 배선은 반드시 전기 공사 자격이 있는 사람에게 맡기세요. 스위치를 켤 때의 연출은 [벽 스위치로 켤 때 연출 넣기](../../how/wall-switch/)와 [센서나 스위치 신호로 켜기](../../how/sensor/)에서 만듭니다.
 </Trouble>

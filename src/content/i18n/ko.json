@@ -9,5 +9,6 @@
   "pagefind.zero_results": "‘[SEARCH_TERM]’에 맞는 내용이 없습니다. 낱말을 짧게 줄여 보세요.",
   "pagefind.many_results": "‘[SEARCH_TERM]’ 검색 결과 [COUNT]쪽",
   "pagefind.one_result": "‘[SEARCH_TERM]’ 검색 결과 [COUNT]쪽",
-  "pagefind.searching": "‘[SEARCH_TERM]’ 찾는 중…"
+  "pagefind.searching": "‘[SEARCH_TERM]’ 찾는 중…",
+  "pagefind.filters_label": "거르기"
 }

@@ -1,0 +1,14 @@
+---
+title: 제품 정보
+description: 각 부분의 이름, 안전 주의, 규격, 용어, 버전
+tableOfContents: false
+---
+import { Branches } from '~/ui';
+
+<Branches items={[
+  { name: '각 부분의 이름', desc: '단자, 커넥터, 버튼, 라벨', href: 'parts/' },
+  { name: '안전을 위해 주의하기', desc: '설치와 사용 전에 꼭 읽을 것', href: 'safety/' },
+  { name: '제품 규격', desc: '전원, 출력, 크기', href: 'spec/' },
+  { name: '용어', desc: '화면에 나오는 말의 뜻', href: 'terms/' },
+  { name: '버전별로 달라진 점', desc: '화면이 매뉴얼과 다를 때', href: 'versions/' },
+]} />

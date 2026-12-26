@@ -1,14 +1,12 @@
 ---
-interface Branch { name: string; desc: string; href?: string }
+interface Branch { name: string; desc: string; href: string }
 interface Props { items: Branch[] }
 ---
 
 <ul class="branches not-content">
   {Astro.props.items.map(({ name, desc, href }) => (
     <li>
-      {href
-        ? <a href={href}><b>{name}</b><span>{desc}</span></a>
-        : <div><b>{name} <em>준비 중</em></b><span>{desc}</span></div>}
+      <a href={href}><b>{name}</b><span>{desc}</span></a>
     </li>
   ))}
 </ul>
@@ -16,10 +14,8 @@ interface Props { items: Branch[] }
 <style>
   ul { list-style: none; margin: 1.25rem 0; padding: 0; border-top: 1px solid var(--m-line); }
   li { border-bottom: 1px solid var(--m-line); }
-  a, div { display: grid; gap: 0.1rem; padding: 0.875rem 0.25rem; line-height: 1.55; text-decoration: none; color: var(--sl-color-gray-3); }
+  a { display: grid; gap: 0.1rem; padding: 0.875rem 0.25rem; line-height: 1.55; text-decoration: none; color: var(--sl-color-gray-3); }
   b { font-size: 1.125rem; color: var(--sl-color-white); }
-  div b { font-weight: 600; color: var(--sl-color-gray-3); }
-  em { margin-inline-start: 0.35rem; font-size: var(--sl-text-xs); font-style: normal; font-weight: 500; }
   a:hover b { text-decoration: underline; }
   a:focus-visible { outline: 2px solid var(--sl-color-text-accent); }
 </style>

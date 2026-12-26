@@ -5,13 +5,10 @@ setupStep: 5
 tableOfContents: false
 searchWords: [펌웨어, 업데이트, 밝기 조절, 자동 감지, 끝부분이 안 켜져요]
 ---
-import Figure from '../../../../components/Figure.astro';
-import Check from '../../../../components/Check.astro';
-import Trouble from '../../../../components/Trouble.astro';
-import home from '../../../../assets/app/home.png';
-import count from '../../../../assets/app/led-count.png';
-import firmware from '../../../../assets/app/firmware.png';
-import { wiki } from '../../../../links';
+import { Figure, Check, Trouble } from '~/ui';
+import home from '~/assets/app/home.png';
+import count from '~/assets/app/led-count.png';
+import firmware from '~/assets/app/firmware.png';
 
 ## 켜고 밝기를 바꿉니다
 
@@ -56,6 +53,8 @@ import { wiki } from '../../../../links';
 
 ## 이제 이렇게 써 보세요
 
-- <a href={wiki.light}>색과 연출 바꾸기</a>
-- <a href={wiki.group}>여러 조명을 함께 움직이기</a>
-- <a href={wiki.sequence}>정한 시각이나 스위치로 켜기</a>
+- [색과 연출 바꾸기](../../how/color/)
+- [여러 조명을 함께 움직이기](../../how/group-add/)
+- [벽 스위치로 켤 때 연출 넣기](../../how/wall-switch/)
+- [정한 시각에 켜기](../../how/schedule/)
+- [폰 홈 화면에서 켜기](../../how/widget/)
