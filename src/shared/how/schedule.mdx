@@ -1,8 +1,14 @@
-import { Shot, Clip, Check, Trouble } from '~/ui';
+import { Shot, Clip, Check, Trouble, Only } from '~/ui';
 
 정한 요일과 시각에 조명이 스스로 켜지게 합니다. 그룹이면 **마스터**의 기기 화면에서 만듭니다.
 
 <Clip name="sequence" label="스케줄 시퀀스를 만드는 전체 과정" />
+
+<Only product="downlight">
+
+영상은 라인조명 화면입니다. 다운라이트에서는 색상 휠 대신 **색온도** 막대가 나옵니다.
+
+</Only>
 
 ## 시각과 요일을 정합니다
 
@@ -16,7 +22,7 @@ import { Shot, Clip, Check, Trouble } from '~/ui';
 
 1. **＋ 연출 추가**를 누릅니다.
 2. **변경**을 눌러 연출을 고릅니다. 그냥 켜려면 **Solid**를 고릅니다.
-3. 밝기와 색을 정하고 아래로 내려 **추가**를 누릅니다.
+3. 밝기와 색(다운라이트는 색온도)을 정하고 아래로 내려 **추가**를 누릅니다.
 4. 맨 아래 **추가하기**를 누릅니다.
 
 <Check>시퀀스 목록에 `스케줄 · 08:30`처럼 새 줄이 생깁니다.</Check>
