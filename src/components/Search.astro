@@ -20,6 +20,18 @@ const { product } = whereIs(Astro.locals.starlightRoute.entry.id);
     });
     watch.observe(box, { childList: true, subtree: true });
   }
+  // 검색 결과의 발췌에 섞인 숨은 검색 낱말(Words.astro)을 지웁니다.
+  if (box) {
+    new MutationObserver(() => {
+      for (const excerpt of box.querySelectorAll('.pagefind-ui__result-excerpt')) {
+        const texts = document.createTreeWalker(excerpt, NodeFilter.SHOW_TEXT);
+        while (texts.nextNode()) {
+          const text = texts.currentNode as Text;
+          if (text.data.includes('\u2063')) text.data = text.data.replace(/\u2063[^\u2063]*\u2063[\s.]*/g, '');
+        }
+      }
+    }).observe(box, { childList: true, subtree: true, characterData: true });
+  }
   // 찾은 것이 없으면 증상으로 찾는 쪽을 이어 줍니다.
   if (box?.dataset.help) {
     const help = document.createElement('p');

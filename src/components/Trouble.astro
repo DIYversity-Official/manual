@@ -1,11 +1,17 @@
 ---
 /** 막힐 때만 펴 보는 칸. 제목으로 만든 주소가 있어 링크나 검색 결과로 들어오면 펴진 채로 보입니다. (MarkdownContent.astro) */
 import { slug } from '../slug';
-interface Props { title: string }
-const { title } = Astro.props;
+import Words from './Words.astro';
+interface Props {
+  title: string;
+  /** 제목에 없는 말로도 이 칸이 찾아지게 하는 낱말. 쉼표로 나눕니다. */
+  words?: string;
+}
+const { title, words } = Astro.props;
 ---
 
 <details class="trouble">
   <summary><h3 id={slug(title)}>{title}</h3></summary>
+  {words && <Words list={words} />}
   <div class="body"><slot /></div>
 </details>

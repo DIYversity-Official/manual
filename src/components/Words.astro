@@ -1,0 +1,11 @@
+---
+/**
+ * 본문에 없는 말로도 찾아지게 하는 숨은 검색 낱말. 넣은 자리의 제목이나 접힌 칸으로 검색 결과가 이어집니다. 본문에 나오는 같은 말보다 앞서도록 무게를 둡니다.
+ * 낱말마다 앞뒤에 보이지 않는 표시(U+2063)를 붙이고, 검색 결과의 발췌에서는 그 표시로 찾아 지웁니다. (Search.astro)
+ */
+interface Props { list: string | string[] }
+const { list } = Astro.props;
+const words = (Array.isArray(list) ? list : list.split(',')).flatMap((word) => word.trim().split(/\s+/));
+---
+
+<span hidden data-pagefind-weight="10">{words.map((word) => `\u2063${word}\u2063`).join(' ')}</span>

@@ -1,4 +1,4 @@
-import { Shot, Figure, Check, Trouble } from '~/ui';
+import { Shot, Figure, Check, Trouble, Only } from '~/ui';
 import firmware from '~/assets/app/firmware.png';
 
 제어기의 프로그램(펌웨어)을 앱에서 최신 버전으로 바꿉니다. 한 대에 약 1분 걸립니다. 폰은 **인터넷이 되는 집 WiFi**에 연결합니다.
@@ -9,6 +9,12 @@ import firmware from '~/assets/app/firmware.png';
 2. 아래쪽 **설정** 탭의 **펌웨어** 줄에서 **업데이트**(②)를 누릅니다.
 
 <Figure kind="screen" src={firmware} alt="설정 탭의 펌웨어 줄. 지금 버전에 1번, 업데이트 버튼에 2번 표시" />
+
+<Only product="downlight">
+
+그림은 라인조명 화면입니다. 다운라이트는 버전 숫자만 다릅니다.
+
+</Only>
 
 :::caution
 업데이트가 시작되면 끝날 때까지 제어기의 전원을 끄거나 화면을 닫지 마세요.

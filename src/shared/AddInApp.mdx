@@ -1,6 +1,7 @@
 {/* 라인조명과 다운라이트가 함께 쓰는 글입니다. 여기를 고치면 두 제품에 모두 반영됩니다. */}
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Figure from '../components/Figure.astro';
+import Words from '../components/Words.astro';
 import Shot from '../components/Shot.astro';
 import Check from '../components/Check.astro';
 import nearby from '../assets/app/nearby-list.png';
@@ -46,6 +47,8 @@ import password from '../assets/app/router-password.png';
 <Check>앱 안에 **새 제어기가 준비되었습니다** 화면이 열립니다.</Check>
 
 ## 공유기에 연결합니다
+
+<Words list="비번" />
 
 제어기는 **2.4GHz** WiFi만 씁니다. 이름에 `5G`가 붙은 WiFi는 목록에 나오지 않습니다.
 

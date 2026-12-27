@@ -29,8 +29,8 @@ const phrasesOf = (page: string) => {
     const isShown = !only || only === product;
     if (line.includes('</Only>')) only = undefined;
     if (!isShown) return [];
-    const text = line.match(/<Phrase text="([^"]+)"/)?.[1];
-    if (text) return [{ phrase: text, id: slug(text) }];
+    const phrases = [...line.matchAll(/<Phrase text="([^"]+)"/g)].map(([, phrase]) => ({ phrase, id: slug(phrase) }));
+    if (phrases.length > 0) return phrases;
     const title = line.match(/<Trouble title="([^"]+)"/)?.[1] ?? '';
     return [...title.matchAll(/'([^']+)'/g)].map(([, phrase]) => ({ phrase, id: slug(title) }));
   });

@@ -97,6 +97,8 @@ export default defineConfig({
   },
   integrations: [
     starlight({
+      // 기본값(termSimilarity 9)은 '초기화'를 찾을 때 공장초기화 쪽보다 부품 이름 쪽을 앞세웁니다.
+      pagefind: { ranking: { termSimilarity: 0 } },
       title: 'DIYversity 매뉴얼',
       locales: { root: { label: '한국어', lang: 'ko' } },
       favicon: '/favicon.svg',

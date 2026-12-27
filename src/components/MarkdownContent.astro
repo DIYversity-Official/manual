@@ -1,12 +1,14 @@
 ---
 import Default from '@astrojs/starlight/components/MarkdownContent.astro';
+import Words from './Words.astro';
 const { id, data: { searchWords } } = Astro.locals.starlightRoute.entry;
 const isHelp = id.split('/')[1] === 'help';
 ---
 
+{/* 쪽 제목 바로 아래에 두어야 검색 결과가 쪽의 처음으로 이어집니다. */}
+{searchWords.length > 0 && <Words list={searchWords} />}
 {isHelp && <button type="button" class="open-all not-content" data-open-all data-pagefind-ignore hidden>모두 펴기</button>}
 <Default><slot /></Default>
-{searchWords.length > 0 && <p hidden>{searchWords.join(' ')}</p>}
 
 <script>
   const troubles = [...document.querySelectorAll<HTMLDetailsElement>('details.trouble')];
