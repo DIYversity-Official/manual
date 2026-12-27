@@ -5,9 +5,11 @@ setupStep: 2
 tableOfContents: false
 searchWords: [결선, 아답터, 극성, 플러스, 마이너스, SMPS]
 ---
-import { Figure, Check, Trouble } from '~/ui';
+import { Tabs, TabItem, Figure, Check, Trouble } from '~/ui';
 import wire from '~/assets/illust/dl-wire.png';
 import power from '~/assets/illust/dl-power.png';
+import doneAdapter from '~/assets/illust/dl-connected-adapter.png';
+import doneSmps from '~/assets/illust/dl-connected-smps.png';
 
 :::danger
 **어댑터를 콘센트에서 뺀 상태**로 시작합니다. SMPS는 **220V 전원을 끊은 상태**여야 합니다. 전기는 다음 단계에서 넣습니다.
@@ -32,6 +34,17 @@ import power from '~/assets/illust/dl-power.png';
 **24V DC** 어댑터나 SMPS에서 나온 전선을 라벨의 **V+** 와 **GND** 글자에 맞춰 꽂습니다.
 
 <Figure src={power} alt="제어기 끝의 전원 단자에 V+와 GND 전선을 꽂은 모습" />
+
+## 모두 연결하면 이런 모습입니다
+
+<Tabs syncKey="downlight-power">
+  <TabItem label="어댑터를 쓸 때">
+    <Figure src={doneAdapter} alt="CH1, CH2, CH3에 전구가 하나씩, 전원 단자에 어댑터의 V+ 와 GND 전선이 연결된 모습. 어댑터의 플러그는 아직 콘센트에 꽂지 않음" caption="CH1부터 CH3까지 전구 3개를 연결한 예입니다. 최대 6개까지 연결할 수 있습니다." />
+  </TabItem>
+  <TabItem label="SMPS를 쓸 때">
+    <Figure src={doneSmps} alt="CH1, CH2, CH3에 전구가 하나씩, 전원 단자에 SMPS의 V+ 와 GND 전선이 연결된 모습. 220V는 아직 끊어 둠" caption="CH1부터 CH3까지 전구 3개를 연결한 예입니다. 최대 6개까지 연결할 수 있습니다." />
+  </TabItem>
+</Tabs>
 
 <Check>전구와 전원이 모두 글자에 맞게 연결되어 있습니다.</Check>
 

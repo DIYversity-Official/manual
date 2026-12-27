@@ -14,7 +14,7 @@
 | 한 제품에만 있는 글 | `src/content/docs/line/`, `src/content/docs/downlight/` |
 | 쪽 제목, 설명, 검색 낱말 | `src/content/docs/` 안 그 쪽의 맨 위 |
 | 앱과 기기 화면 그림 | `src/assets/screen/` (폭 720px) |
-| 영상과 첫 장면 | `src/assets/clip/` (같은 이름의 `.mp4`와 `.jpg`) |
+| 저절로 움직이는 그림 | `src/assets/moving/` (같은 이름의 `.webp`와 멈춘 `.jpg`) |
 | 제품 그림 | `src/assets/line/`, `src/assets/illust/` |
 | 옆 목차, `go/` 고정 주소 | `astro.config.mjs` |
 | 제품 이름, 처음 설치의 단계 이름 | `src/products.ts` |
@@ -29,7 +29,7 @@
 | 부품 | 쓰는 곳 |
 |---|---|
 | `<Shot name="13-seq/01-list" alt="…" />` | 앱과 기기 화면 그림 |
-| `<Clip name="wizard" label="…" />` | 누르면 재생되는 영상 |
+| `<Moving kind="screen" name="ui-fx" alt="…" caption="…" />` | 저절로 움직이는 그림. 자세한 것은 `src/components/Moving.astro` |
 | `<Check>…</Check>` | 이 단계가 끝난 모습 |
 | `<Trouble title="…">…</Trouble>` | 막힐 때만 펴 보는 칸 |
 | `<Phrase text="…" />` | 본문에서 설명하는 화면 문구 |
