@@ -26,7 +26,7 @@ const { href, name, desc, image, note } = Astro.props;
   }
   .product:hover { border-color: var(--sl-color-gray-3); }
   .product:focus-visible { outline: 3px solid var(--sl-color-text-accent); outline-offset: 2px; }
-  img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 2; object-fit: cover; object-position: left center; background: #fff; }
+  img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #e4e8ee; }
   .text { display: grid; gap: 0.15rem; padding: 0.875rem 1rem 1rem; border-top: 1px solid var(--m-line); line-height: 1.55; }
   b { font-size: 1.25rem; color: var(--sl-color-white); }
   .note { font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
