@@ -31,7 +31,6 @@ const pages = [
     ['전구 사이 거리 넣기', 'length', 'downlight'],
     ['라인조명과 함께 설치하기', 'with-line', 'downlight'],
     ['여러 조명을 함께 움직이기', 'group-add'],
-    ['마법사로 한 번에 설정하기', 'group-wizard'],
     ['제어기 전원이 들어올 때 연출 넣기', 'wall-switch'],
     ['센서나 스위치 신호로 켜기', 'sensor'],
     ['정한 시각에 켜기', 'schedule'],
@@ -39,6 +38,7 @@ const pages = [
     ['폰 홈 화면에서 켜기', 'widget'],
     ['LED 한 줄을 두 줄로 쓰기', 'tambour', 'line'],
     ['다른 공유기로 바꾸기', 'change-router'],
+    ['마법사로 한 번에 설정하기', 'group-wizard'],
   ]],
   ['화면 설명', 'screen', [
     ['앱 홈', 'app-home'],
