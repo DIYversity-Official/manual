@@ -1,4 +1,4 @@
-// 빌드한 사이트에서 깨진 내부 링크, 없는 그림, 설명 글(alt) 없는 그림, 두 번 쓰인 자리 이름, 그대로 드러난 기호(** :::), "기입 예정"을 찾습니다. 하나라도 있으면 게시를 멈춥니다.
+// 빌드한 사이트에서 깨진 내부 링크, 없는 그림, 설명 글(alt) 없는 그림, 두 번 쓰인 자리 이름, 그대로 드러난 기호(** :::), "기입 예정", noindex가 빠진 쪽을 찾습니다. 하나라도 있으면 게시를 멈춥니다.
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -37,6 +37,7 @@ for (const file of files) {
   const text = html.replace(/<(script|style)\b.*?<\/\1>/gs, '').replace(/<[^>]+>/g, ' ');
   const raw = text.match(/.{0,30}(\*\*|:::).{0,30}/);
   if (raw) problems.push(`${file}: 기호가 그대로 보입니다 "${raw[0].trim()}"`);
+  if (!/<meta name="robots" content="noindex/.test(html)) problems.push(`${file}: 검색 엔진에 나오지 않게 하는 noindex가 없습니다`);
   if (html.includes('기입 예정')) problems.push(`${file}: "기입 예정"이 보입니다`);
 }
 

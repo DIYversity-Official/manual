@@ -1,6 +1,8 @@
 # DIYversity 사용 설명서
 
-<https://diyversity-official.github.io/manual/> 에 올라가는 새 매뉴얼입니다. **지금은 준비 중**이며, 고객이 쓰는 매뉴얼은 [위키](https://github.com/DIYversity-Official/User-Manual-/wiki/DIYversity-메뉴얼)입니다.
+<https://diyversity-official.github.io/manual/> 에 올라가는 매뉴얼입니다. 2026-12-27에 공개했습니다.
+
+[위키](https://github.com/DIYversity-Official/User-Manual-/wiki/DIYversity-메뉴얼)도 함께 씁니다. 둘 중 하나를 그만 쓸 때까지 한쪽을 고치면 다른 쪽도 같이 고칩니다. ([맞춘 기록](docs/위키-대조.md))
 
 `main`에 올리면 자동으로 게시됩니다. 깨진 링크, 없는 그림, 설명 글이 없는 그림, 그대로 드러난 `**` 기호, "기입 예정"이 있으면 게시를 멈춥니다.
 
@@ -39,14 +41,11 @@
 
 ## 지킬 것
 
+- 인터넷 검색에는 나오지 않게 둡니다. `astro.config.mjs`의 `noindex` 줄을 지우거나 `robots.txt`, 사이트맵을 만들지 마세요.
 - 저장소 이름(`manual`)과 `go/` 주소는 바꾸지 않습니다. 앱과 제어기가 여는 주소입니다.
 - 정해지지 않은 값은 "기입 예정"이라고 쓰지 말고 그 줄을 뺍니다.
 - 알림 상자는 위험(`:::danger`), 주의(`:::caution`), 도움말(`:::tip`) 세 가지만 씁니다.
 - 본문에 없는 말로도 찾아지게 하려면 그 답이 있는 자리에 낱말을 넣습니다. 접힌 칸이면 `<Trouble title="…" words="깜빡임, 깜박">`, 소제목이면 그 아래에 `<Words list="…" />`, 쪽 전체에 맞는 말이면 쪽 맨 위의 `searchWords`입니다.
-
-## 공개할 때
-
-`astro.config.mjs`의 `noindex` 줄과 `src/components/Banner.astro`의 "준비 중" 표시를 지웁니다.
 
 ## PC에서 보기
 

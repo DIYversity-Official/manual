@@ -108,12 +108,12 @@ export default defineConfig({
       ],
       markdown: { headingLinks: false, processedDirs: ['./src/shared/'] },
       head: [
-        // 검증이 끝나 공개할 때 이 줄을 지웁니다.
+        // 주소를 아는 사람만 보도록 검색 엔진에 나오지 않게 합니다(2026-12-27 결정). 지우지 마세요.
+        // robots.txt로 막으면 검색 엔진이 이 줄을 읽지 못하니 만들지 않습니다.
         { tag: 'meta', attrs: { name: 'robots', content: 'noindex, nofollow' } },
       ],
       components: {
         MarkdownContent: './src/components/MarkdownContent.astro',
-        Banner: './src/components/Banner.astro',
         PageTitle: './src/components/PageTitle.astro',
         Pagination: './src/components/Pagination.astro',
         Search: './src/components/Search.astro',
