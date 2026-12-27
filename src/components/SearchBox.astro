@@ -19,6 +19,14 @@
       // 창을 닫고 새로 고쳤을 때 다시 열리지 않게 주소에서 지웁니다.
       history.replaceState(null, '', location.pathname);
       openSearch();
+      // 입력 칸은 검색창보다 늦게 생길 수 있습니다. 생기면 바로 글자를 칠 수 있게 합니다.
+      const field = setInterval(() => {
+        const dialog = document.querySelector<HTMLDialogElement>('site-search dialog');
+        const input = dialog?.querySelector<HTMLInputElement>('.pagefind-ui__search-input');
+        if (dialog?.open && !input) return;
+        clearInterval(field);
+        if (dialog?.open) input?.focus();
+      }, 50);
     }, 50);
   }
 </script>
