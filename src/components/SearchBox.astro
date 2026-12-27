@@ -1,14 +1,26 @@
-<button type="button" class="find not-content" data-find>
+<button type="button" class="find not-content" id="find" data-find>
   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
   증상이나 화면에 뜬 문구로 찾기
 </button>
 
 <script>
+  const openSearch = () => document.querySelector<HTMLButtonElement>('site-search button[data-open-modal]')?.click();
   document.querySelector('[data-find]')?.addEventListener('click', (event) => {
     // 검색창은 바깥을 누르면 닫히므로, 이 누름이 '바깥 누름'으로 전해지지 않게 한다.
     event.stopPropagation();
-    document.querySelector<HTMLButtonElement>('site-search button[data-open-modal]')?.click();
+    openSearch();
   });
+  // 앱의 "매뉴얼 검색"(go/search/)으로 들어오면 검색창을 바로 엽니다.
+  if (location.hash === '#find') {
+    const wait = setInterval(() => {
+      const button = document.querySelector<HTMLButtonElement>('site-search button[data-open-modal]');
+      if (!button || button.disabled) return;
+      clearInterval(wait);
+      // 창을 닫고 새로 고쳤을 때 다시 열리지 않게 주소에서 지웁니다.
+      history.replaceState(null, '', location.pathname);
+      openSearch();
+    }, 50);
+  }
 </script>
 
 <style>

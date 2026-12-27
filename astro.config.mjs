@@ -12,6 +12,10 @@ const goTargets = {
   '/sequence': 'screen/sequence/',
   '/settings': 'screen/settings/',
   '/help': 'help/',
+  '/update': 'help/update/',
+  '/reset': 'help/reset/',
+  '/wifi': 'help/wifi/',
+  '/power': 'help/power/',
 };
 const go = (product) =>
   Object.fromEntries(
@@ -92,6 +96,8 @@ export default defineConfig({
   trailingSlash: 'always',
   // 앱과 제어기는 go/ 주소만 엽니다. 쪽을 옮기면 오른쪽만 고칩니다. 왼쪽은 지우거나 바꾸지 않습니다.
   redirects: {
+    '/go': `${base}/`,
+    '/go/search': `${base}/#find`,
     ...go('line'),
     ...go('downlight'),
   },
