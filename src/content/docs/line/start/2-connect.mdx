@@ -9,6 +9,8 @@ import { Tabs, TabItem, Figure, Check, Trouble } from '~/ui';
 import led from '~/assets/line/parts-led.png';
 import adapter from '~/assets/line/power-adapter.png';
 import wire from '~/assets/line/power-wire.png';
+import doneAdapter from '~/assets/line/connected-adapter.png';
+import doneSmps from '~/assets/line/connected-smps.png';
 
 :::danger
 어댑터를 **콘센트에서 뺀 상태**로 시작합니다. SMPS는 **220V 전원을 끊은 상태**여야 합니다. 전기는 다음 단계에서 넣습니다.
@@ -51,6 +53,17 @@ LED 라인의 커넥터를 제어기의 ③ **LED 출력 커넥터**에 끝까�
 :::caution
 LED 라인을 어댑터나 SMPS에 바로 연결하지 마세요. LED가 망가집니다. 반드시 제어기를 거쳐 연결합니다.
 :::
+
+## 모두 연결하면 이런 모습입니다
+
+<Tabs syncKey="line-power">
+  <TabItem label="어댑터 꽂기">
+    <Figure src={doneAdapter} alt="제어기 한쪽에는 LED 라인이, 반대쪽 DC 잭에는 어댑터가 연결된 모습. 어댑터의 플러그는 아직 콘센트에 꽂지 않음" />
+  </TabItem>
+  <TabItem label="SMPS 전선 연결하기">
+    <Figure src={doneSmps} alt="제어기 한쪽에는 LED 라인이, 반대쪽 전선 단자에는 SMPS에서 나온 V+ 와 GND 전선이 연결된 모습. 220V는 아직 끊어 둠" />
+  </TabItem>
+</Tabs>
 
 <Check>LED 라인과 전원이 모두 제어기에 연결되어 있습니다.</Check>
 
