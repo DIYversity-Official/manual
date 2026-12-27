@@ -6,6 +6,7 @@ tableOfContents: false
 searchWords: [밝기 조절, 끝부분이 안 켜져요]
 ---
 import { Figure, Check, Trouble } from '~/ui';
+import NameHelp from '~/shared/NameHelp.mdx';
 import home from '~/assets/app/home.png';
 import count from '~/assets/app/led-count.png';
 import firmware from '~/assets/app/firmware.png';
@@ -19,6 +20,10 @@ import firmware from '~/assets/app/firmware.png';
 <Figure kind="screen" src={home} alt="앱 홈 화면. 기기 목록의 새 제어기 DIYversity-LINE 5V에 표시가 있고, 그 위에 스위치, 아래에 밝기 막대가 있음" />
 
 <Check>스위치를 누르면 LED 라인이 켜지고 꺼집니다.</Check>
+
+<Trouble title="제어기 이름이 헷갈려요" words="이름 변경, 이름 바꾸기, 기기 이름">
+  <NameHelp />
+</Trouble>
 
 ## LED가 끝까지 켜지는지 봅니다
 
@@ -57,6 +62,6 @@ import firmware from '~/assets/app/firmware.png';
 
 - [색과 연출 바꾸기](../../how/color/)
 - [여러 조명을 함께 움직이기](../../how/group-add/)
-- [벽 스위치로 켤 때 연출 넣기](../../how/wall-switch/)
+- [제어기 전원이 들어올 때 연출 넣기](../../how/wall-switch/)
 - [정한 시각에 켜기](../../how/schedule/)
 - [폰 홈 화면에서 켜기](../../how/widget/)

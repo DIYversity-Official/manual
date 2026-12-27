@@ -32,7 +32,7 @@ const pages = [
     ['라인조명과 함께 설치하기', 'with-line', 'downlight'],
     ['여러 조명을 함께 움직이기', 'group-add'],
     ['마법사로 한 번에 설정하기', 'group-wizard'],
-    ['벽 스위치로 켤 때 연출 넣기', 'wall-switch'],
+    ['제어기 전원이 들어올 때 연출 넣기', 'wall-switch'],
     ['센서나 스위치 신호로 켜기', 'sensor'],
     ['정한 시각에 켜기', 'schedule'],
     ['버튼 하나로 여러 조명 바꾸기', 'routine'],

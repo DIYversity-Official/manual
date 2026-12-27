@@ -7,12 +7,16 @@ searchWords: [와이파이, 연결 안 됨, 기기 등록, 페어링]
 ---
 import { Check, Trouble } from '~/ui';
 import AddInApp from '~/shared/AddInApp.mdx';
+import NameHelp from '~/shared/NameHelp.mdx';
 import ResetShort from '~/shared/ResetShort.mdx';
 
 <AddInApp />
 
 <Check>앱 홈에 제어기가 나타납니다. 30초쯤 걸릴 수 있습니다.</Check>
 
+<Trouble title="제어기 이름이 헷갈려요" words="이름 변경, 이름 바꾸기, 기기 이름">
+  <NameHelp />
+</Trouble>
 <Trouble title="첫 화면의 버튼은 무엇인가요?">
   - **제어 화면 열기**: 공유기 없이 바로 조명을 켜고 연출을 바꿉니다.
   - **WiFi 연결 설정**: 제어기를 집 공유기에 연결합니다.

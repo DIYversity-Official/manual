@@ -1,15 +1,26 @@
 ---
-/** LED를 한 알씩 세는 모습. 움직임을 줄인 폰에서는 멈춘 그림으로 보입니다. */
+/** LED 개수를 세는 모습. 제어기와 같은 빠르기(1초 켜짐, 1초 꺼짐)와 차례로 움직입니다. 움직임을 줄인 폰에서는 멈춘 그림으로 보입니다. */
 const n = 16;
+// 첫 LED를 세 번 깜빡인 뒤, 켜지는 LED를 옮겨 가며 끝을 찾습니다.
+const steps = [1, 1, 1, 9, 13, 15, 16, 16];
+const seconds = steps.length * 2;
+const frames = (led: number) => {
+  const at = (t: number) => `${((t / seconds) * 100).toFixed(3)}%`;
+  const off = 'background:#3a404a;box-shadow:none';
+  const on = 'background:#fff;box-shadow:0 0 0.7rem 0.1rem rgb(255 255 255 / 0.7)';
+  return `0%{${off}}` + steps.flatMap((s, i) => (s === led ? [`${at(i * 2 + 1)}{${on}}`, `${at(i * 2 + 2)}{${off}}`] : [])).join('');
+};
+const css = [...new Set(steps)].map((led) => `@keyframes count-${led}{${frames(led)}}`).join('');
 ---
 
 <figure class="count not-content">
-  <div class="line" role="img" aria-label="LED 라인에서 LED 한 알만 켜져 있고, 켜진 자리가 끝을 향해 한 칸씩 옮겨 가는 모습">
-    {Array.from({ length: n }, (_, i) => <i style={`animation-delay:${i * 0.22}s`} />)}
+  <div class="line" role="img" aria-label="LED 라인에서 LED가 하나 켜졌다 꺼지기를 되풀이하고, 켜지는 자리가 옮겨 가는 모습">
+    {Array.from({ length: n }, (_, i) => <i style={steps.includes(i + 1) ? `animation:count-${i + 1} ${seconds}s step-end infinite` : undefined} />)}
   </div>
-  <figcaption>LED 개수를 세는 모습입니다. 실제 LED 수와 색은 다를 수 있습니다.</figcaption>
+  <figcaption>LED 개수를 세는 모습입니다. 1초쯤 켜졌다가 1초쯤 꺼지기를 되풀이합니다. 실제 LED 수와 색은 다를 수 있습니다.</figcaption>
 </figure>
 
+<style is:inline set:html={css}></style>
 <style>
   figure { margin: 1rem 0; max-width: 34rem; }
   .line {
@@ -25,15 +36,10 @@ const n = 16;
     height: 0.625rem;
     border-radius: 0.15rem;
     background: #3a404a;
-    animation: walk 3.52s step-end infinite;
-  }
-  @keyframes walk {
-    0% { background: #fff; box-shadow: 0 0 0.7rem 0.1rem rgb(255 255 255 / 0.7); }
-    6.25%, 100% { background: #3a404a; box-shadow: none; }
   }
   @media (prefers-reduced-motion: reduce) {
-    i { animation: none; }
-    i:nth-child(6) { background: #fff; box-shadow: 0 0 0.7rem 0.1rem rgb(255 255 255 / 0.7); }
+    i { animation: none !important; }
+    i:nth-child(9) { background: #fff; box-shadow: 0 0 0.7rem 0.1rem rgb(255 255 255 / 0.7); }
   }
   figcaption { margin-top: 0.5rem; font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
 </style>
