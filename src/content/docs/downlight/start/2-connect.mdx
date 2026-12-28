@@ -5,9 +5,7 @@ setupStep: 2
 tableOfContents: false
 searchWords: [결선, 아답터, 극성, 플러스, 마이너스, SMPS]
 ---
-import { Tabs, TabItem, Figure, Check, Trouble } from '~/ui';
-import wire from '~/assets/illust/dl-wire.webp';
-import power from '~/assets/illust/dl-power.webp';
+import { Tabs, TabItem, Figure, Moving, Check, Trouble } from '~/ui';
 import doneAdapter from '~/assets/illust/dl-connected-adapter.webp';
 import doneSmps from '~/assets/illust/dl-connected-smps.webp';
 
@@ -21,7 +19,7 @@ import doneSmps from '~/assets/illust/dl-connected-smps.webp';
 
 옆면의 구멍을 **정면으로 보면** 어느 쪽이든 왼쪽부터 **＋, WW, CW** 순서입니다.
 
-<Figure src={wire} alt="제어기 옆면에 전구 전선을 꽂은 모습. 왼쪽부터 CH6, CH5, CH4이고 채널마다 왼쪽부터 플러스, WW, CW" caption="한쪽 옆면은 왼쪽부터 CH6, CH5, CH4입니다. 반대쪽 옆면은 왼쪽부터 CH1, CH2, CH3입니다." />
+<Moving name="plug-dl-bulb" alt="제어기 옆면의 구멍에 전구 전선을 왼쪽부터 플러스, WW, CW 순서로 꽂고, 다른 채널도 똑같이 꽂는 모습" caption="한쪽 옆면은 왼쪽부터 CH6, CH5, CH4입니다. 반대쪽 옆면은 왼쪽부터 CH1, CH2, CH3입니다." />
 
 - **＋**: 함께 쓰는 선
 - **WW**: 따뜻한 빛
@@ -33,7 +31,7 @@ import doneSmps from '~/assets/illust/dl-connected-smps.webp';
 
 **24V DC** 어댑터나 SMPS에서 나온 전선을 라벨의 **V+** 와 **GND** 글자에 맞춰 꽂습니다.
 
-<Figure src={power} alt="제어기 끝의 전원 단자에 V+와 GND 전선을 꽂은 모습" />
+<Moving name="plug-dl-power" alt="제어기 끝의 전원 단자에 빨간 V+ 전선과 검은 GND 전선을 차례로 꽂는 모습" />
 
 ## 모두 연결하면 이런 모습입니다
 
