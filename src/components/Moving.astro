@@ -1,14 +1,14 @@
 ---
-/** 저절로 되풀이되는 움직이는 그림. name은 src/assets/moving 아래의 파일 이름입니다. kind="screen"은 폰 화면 크기로 보입니다. kind="side"는 화면 옆에 실제 스위치·조명을 함께 보여 주는 그림으로, 좁은 폰에서는 위아래로 붙인 <name>-m 파일이 나옵니다. 움직임을 줄인 폰에서는 멈춘 그림(.jpg)이 나옵니다. */
+/** 저절로 되풀이되는 움직이는 그림. name은 src/assets/moving 아래의 파일 이름입니다. kind="screen"은 폰 화면 크기로 보입니다. kind="side"는 화면 옆에 실제 스위치·조명을 함께 보여 주는 그림으로, 좁은 폰에서는 위아래로 붙인 <name>-m 파일이 나옵니다. 움직임을 줄인 폰에서는 멈춘 그림(still 폴더의 같은 이름)이 나옵니다. */
 import type { ImageMetadata } from 'astro';
 interface Props { name: string; alt: string; caption?: string; kind?: 'photo' | 'screen' | 'side' }
 const { name, alt, caption, kind = 'photo' } = Astro.props;
 const moving = import.meta.glob<{ default: ImageMetadata }>('../assets/moving/*.webp', { eager: true });
-const stills = import.meta.glob<{ default: ImageMetadata }>('../assets/moving/*.jpg', { eager: true });
+const stills = import.meta.glob<{ default: ImageMetadata }>('../assets/moving/still/*.webp', { eager: true });
 const src = moving[`../assets/moving/${name}.webp`]?.default;
-const still = stills[`../assets/moving/${name}.jpg`]?.default;
+const still = stills[`../assets/moving/still/${name}.webp`]?.default;
 const srcM = moving[`../assets/moving/${name}-m.webp`]?.default;
-const stillM = stills[`../assets/moving/${name}-m.jpg`]?.default;
+const stillM = stills[`../assets/moving/still/${name}-m.webp`]?.default;
 if (!src || !still || (kind === 'side' && (!srcM || !stillM))) throw new Error(`움직이는 그림이 없습니다: ${name}`);
 ---
 

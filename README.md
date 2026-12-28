@@ -14,7 +14,7 @@
 | 한 제품에만 있는 글 | `src/content/docs/line/`, `src/content/docs/downlight/` |
 | 쪽 제목, 설명, 검색 낱말 | `src/content/docs/` 안 그 쪽의 맨 위 |
 | 앱과 기기 화면 그림 | `src/assets/screen/` (폭 720px) |
-| 저절로 움직이는 그림 | `src/assets/moving/` (같은 이름의 `.webp`와 멈춘 `.jpg`) |
+| 저절로 움직이는 그림 | `src/assets/moving/` (움직이는 `.webp`, 멈춘 그림은 `still/`의 같은 이름) |
 | 제품 그림 | `src/assets/line/`, `src/assets/illust/` |
 | 옆 목차, `go/` 고정 주소 | `astro.config.mjs` |
 | 제품 이름, 처음 설치의 단계 이름 | `src/products.ts` |
