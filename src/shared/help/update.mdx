@@ -1,20 +1,11 @@
-import { Shot, Figure, Check, Trouble, Only } from '~/ui';
-import firmware from '~/assets/app/firmware.webp';
+import { Moving, Check, Trouble, Only } from '~/ui';
 
 제어기의 프로그램(펌웨어)을 앱에서 최신 버전으로 바꿉니다. 한 대에 약 1분 걸립니다. 폰은 **인터넷이 되는 집 WiFi**에 연결합니다.
 
 ## 업데이트합니다
 
 1. 앱 홈에서 제어기를 누릅니다. 그룹이면 마스터를 누르고, **그룹의 제어기를 모두 켜 둡니다.**
-2. 아래쪽 **설정** 탭의 **펌웨어** 줄에서 **업데이트**(②)를 누릅니다.
-
-<Figure kind="screen" src={firmware} alt="설정 탭의 펌웨어 줄. 지금 버전에 1번, 업데이트 버튼에 2번 표시" />
-
-<Only product="downlight">
-
-그림은 라인조명 화면입니다. 다운라이트는 버전 숫자만 다릅니다.
-
-</Only>
+2. 아래쪽 **설정** 탭의 **펌웨어** 줄에서 **업데이트**를 누릅니다.
 
 :::caution
 업데이트가 시작되면 끝날 때까지 제어기의 전원을 끄거나 화면을 닫지 마세요.
@@ -27,7 +18,13 @@ import firmware from '~/assets/app/firmware.webp';
 
 <Check>**업데이트 종료**와 **완료 ✓** 가 나옵니다. **닫기**를 누르세요. **펌웨어** 줄의 버전도 새 버전으로 바뀝니다.</Check>
 
-<Shot name="05-ota/08-done" alt="펌웨어 업데이트 창. 업데이트 종료와 마스터 완료가 나오고 닫기 버튼에 표시가 있음" />
+<Moving kind="screen" name="ui-update" alt="설정 탭의 펌웨어 줄에서 업데이트를 누르고, 예를 누른 뒤, 완료가 나오면 닫기를 누르는 과정" />
+
+<Only product="downlight">
+
+그림은 라인조명 화면입니다. 다운라이트는 버전 숫자만 다릅니다.
+
+</Only>
 
 ## 막히면
 

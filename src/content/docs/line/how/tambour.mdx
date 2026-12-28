@@ -3,7 +3,7 @@ title: LED 한 줄을 꺾어 두 줄로 씁니다
 description: 구간 나누기로 탬버보드의 두 줄이 같은 방향으로 움직이게 하는 방법
 searchWords: [ㄷ자, 반대로 흘러요, 방향 반전]
 ---
-import { Shot, Figure, Check, Trouble } from '~/ui';
+import { Moving, Shot, Figure, Check, Trouble } from '~/ui';
 import before from '~/assets/line/two-rows-before.webp';
 import after from '~/assets/line/two-rows-after.webp';
 
@@ -17,16 +17,16 @@ import after from '~/assets/line/two-rows-after.webp';
 1. 기기 화면 아래쪽 **설정** 탭에서 **구간 나누기 ›** 를 누릅니다.
 2. **2등분**을 누릅니다.
 
-<Shot name="21-tambour/01-cut-sheet" alt="구간 나누기 창. 2등분 버튼에 표시가 있음" />
+<Moving kind="screen" name="ui-cut-split" alt="설정 탭에서 구간 나누기를 열고, 2등분을 누르고, 첫 조각의 +1로 나뉘는 자리를 맞추는 과정" />
 
 나뉘는 자리는 **LED가 꺾이는 곳**과 같아야 합니다. 두 줄의 길이가 다르면 첫 조각 줄의 **−10, −1, +1, +10**으로 맞춥니다. 마지막 조각은 **나머지**라 저절로 맞춰집니다. 막대를 눌러 원하는 자리에서 자르거나 **＋ 절단점**을 써도 됩니다. 조각 줄의 **☀** 를 누르면 그 조각만 깜빡여 자리를 확인할 수 있습니다.
 
 ## 돌아오는 줄의 방향을 바꿉니다
 
-1. 둘째 조각 줄의 **⇄**(①)를 누릅니다. 위쪽 막대의 둘째 조각(②)에 ⇄가 붙습니다.
+1. 둘째 조각 줄의 **⇄** 를 누릅니다. 위쪽 막대의 둘째 조각에 ⇄가 붙습니다.
 2. **저장**을 누릅니다.
 
-<Shot name="21-tambour/03-reverse" alt="둘째 조각 줄의 방향 버튼에 1번, 위쪽 막대의 둘째 조각에 2번 표시" />
+<Moving kind="screen" name="ui-cut-reverse" alt="둘째 조각 줄의 방향 버튼을 누르고 저장하면 설정 탭의 구간 나누기가 2구간으로 바뀌는 과정" />
 
 <Check>설정 탭의 구간 나누기가 `2구간 (30 · 29)`처럼 바뀝니다. 숫자는 조각마다 든 LED 수입니다.</Check>
 
