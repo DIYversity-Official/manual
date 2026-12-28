@@ -1,11 +1,8 @@
 {/* 라인조명과 다운라이트가 함께 쓰는 글입니다. 여기를 고치면 두 제품에 모두 반영됩니다. */}
 import { Tabs, TabItem } from '@astrojs/starlight/components';
-import Figure from '../components/Figure.astro';
 import Words from '../components/Words.astro';
-import Shot from '../components/Shot.astro';
 import Moving from '../components/Moving.astro';
 import Check from '../components/Check.astro';
-import nearby from '../assets/app/nearby-list.webp';
 
 휴대폰을 제어기 가까이에 두고 시작합니다.
 
@@ -21,13 +18,11 @@ import nearby from '../assets/app/nearby-list.webp';
     2. 권한을 물으면 **허용**합니다. 위치는 WiFi 목록을 읽는 데만 씁니다.
     3. **주변 설정 모드 기기**에서 `DIYversity-`로 시작하는 제어기를 누릅니다.
 
-    <Figure kind="screen" src={nearby} alt="새 기기 추가 창. 주변 설정 모드 기기 아래에 DIYversity로 시작하는 제어기가 한 대 보이고, 그 줄에 1번 표시가 있음" />
-
     4. **기기에 직접 연결** 안내에서 **연결**을 누릅니다.
 
-    <Shot name="07-manage/21-direct-connect" alt="기기에 직접 연결 안내 창. 연결 버튼에 1번 표시" />
-
     5. 이 제어기에 처음 연결하는 휴대폰이면 연결 확인 창이 한 번 더 뜹니다. 다시 **연결**을 누릅니다. **기기에 연결하는 중…** 이 나온 뒤 기기 화면이 저절로 열립니다.
+
+    <Moving kind="screen" name="ui-app-add" alt="앱 홈에서 ＋를 누르고, 주변 설정 모드 기기에서 DIYversity로 시작하는 제어기를 고른 뒤, 연결을 누르면 제어기 화면이 열리는 과정" caption="라인조명을 등록하는 모습입니다. 다운라이트도 같은 순서입니다." />
   </TabItem>
   <TabItem label="아이폰">
     1. 앱을 처음 열 때 **로컬 네트워크** 접근을 물으면 **허용**을 누릅니다. 허용해야 앱이 조명을 찾습니다.

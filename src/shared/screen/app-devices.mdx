@@ -1,4 +1,4 @@
-import { Shot, Check, Trouble, Tabs, TabItem } from '~/ui';
+import { Moving, Shot, Check, Trouble, Tabs, TabItem } from '~/ui';
 
 앱 목록에 조명을 더하고, 이름을 바꾸고, 숨기고, 지웁니다. 여기서 바꾼 것은 **이 폰의 앱에만** 적용됩니다.
 
@@ -10,9 +10,9 @@ import { Shot, Check, Trouble, Tabs, TabItem } from '~/ui';
 <Trouble title="IP 주소로 직접 추가하기">
   자동으로 나타나지 않을 때만 씁니다. 제어기의 IP 주소는 공유기 관리 화면의 연결된 기기 목록에 있습니다.
 
-  1. 홈의 **＋** 를 누릅니다. 입력 칸(①)에 IP 주소를 넣고 **추가**(②)를 누릅니다.
+  1. 홈의 **＋** 를 누릅니다. 입력 칸에 IP 주소를 넣고 **추가**를 누릅니다.
 
-  <Shot name="07-manage/02-add-typed" alt="새 기기 추가 창. IP 주소를 넣은 칸에 1번, 추가 버튼에 2번 표시" />
+  <Moving kind="screen" name="ui-app-ip" alt="새 기기 추가 창에 IP 주소를 넣고 추가를 누르면 성공이 나오고, 완료를 누르면 앱 홈에 기기가 나오는 과정" />
 
   2. **성공!** 이 나오면 **완료**를 누릅니다.
 
@@ -33,13 +33,13 @@ import { Shot, Check, Trouble, Tabs, TabItem } from '~/ui';
 3. **설정 가기**: 기기 화면의 설정 탭을 엽니다.
 4. **삭제**: 앱 목록에서 지웁니다. **기기를 삭제할까요?** 에서 **삭제**를 한 번 더 누릅니다.
 
-<Shot name="07-manage/12-delete-confirm" alt="기기를 삭제할까요 창. 앱 목록에서만 사라진다는 안내와 삭제 버튼에 표시가 있음" />
+<Moving kind="screen" name="ui-app-delete" alt="앱 홈에서 기기 칸을 길게 눌러 기기 편집을 열고, 삭제를 누른 뒤 한 번 더 삭제를 누르는 과정" />
 
 ## 숨긴 기기 다시 보기
 
 홈의 **☰ → 숨긴 기기 표시**를 누릅니다. 다시 감추려면 같은 자리의 **숨긴 기기 감추기**를 누릅니다. 계속 보이게 하려면 기기 편집에서 **기기가 표시됨**을 켜세요.
 
-<Shot name="07-manage/09b-drawer-show-hidden" alt="서랍 메뉴에서 숨긴 기기 표시에 표시가 있음" />
+<Moving kind="screen" name="ui-app-hidden" alt="앱 홈에서 줄 세 개 버튼을 누르고 숨긴 기기 표시를 누르면 숨긴 기기가 다시 보이는 과정" />
 
 ## 삭제하면 어떻게 되나요
 
